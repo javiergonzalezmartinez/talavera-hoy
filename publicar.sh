@@ -13,7 +13,19 @@ cd "$(dirname "$0")"
 
 VAULT="/home/sandbox/.vault"
 
-# --- 1. candidatos -------------------------------------------------------------
+# --- 1. regenerar --------------------------------------------------------------
+git pull --quiet --ff-only 2>/dev/null || true
+python3 generar.py
+
+if git diff --quiet -- docs; then
+  echo "Sin cambios: la página no se toca."
+  exit 0
+fi
+
+git add docs
+git commit --quiet -m "Datos del día $(date +%F)"
+
+# --- 2. candidatos (solo si hay algo que publicar) -------------------------------------------------------------
 # El que indique quien llama, y después los tokens copiados del vault. Primero los
 # que declaran el scope clásico «repo» y, dentro de cada grupo, el de caducidad
 # más lejana (los nombres llevan la fecha: ordenan solos).
@@ -40,18 +52,6 @@ if [ ${#candidatos[@]} -eq 0 ]; then
   echo "Cópialo con la herramienta del vault (item «GitHub dev token …») y vuelve a intentarlo." >&2
   exit 2
 fi
-
-# --- 2. regenerar --------------------------------------------------------------
-git pull --quiet --ff-only 2>/dev/null || true
-python3 generar.py
-
-if git diff --quiet -- docs; then
-  echo "Sin cambios: la página no se toca."
-  exit 0
-fi
-
-git add docs
-git commit --quiet -m "Datos del día $(date +%F)"
 
 # --- 3. publicar, probando los tokens en orden --------------------------------
 askpass=$(mktemp)

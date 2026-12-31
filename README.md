@@ -33,7 +33,9 @@ horario del Geoportal cuando la API del Ministerio no responde):
 python3 generar.py     # escribe docs/index.html y docs/datos.json
 ```
 
-Se ejecuta cada mañana a las 07:15 (Madrid) y solo publica si algo ha cambiado.
+Cada mañana a las 07:15 (Madrid) se ejecuta `./publicar.sh`: genera la página, y solo
+hace commit y push si los datos han cambiado de verdad. Si nada cambia, la página se queda
+como está, con la hora de su última actualización real.
 
 ## Estructura
 

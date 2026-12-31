@@ -33,8 +33,7 @@ horario del Geoportal cuando la API del Ministerio no responde):
 python3 generar.py     # escribe docs/index.html y docs/datos.json
 ```
 
-Se ejecuta cada mañana y solo publica si algo ha cambiado: un GitHub Action a las 08:30
-(Madrid) y la rutina diaria del asistente a las 07:15.
+Se ejecuta cada mañana a las 07:15 (Madrid) y solo publica si algo ha cambiado.
 
 ## Estructura
 

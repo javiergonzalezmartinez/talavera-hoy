@@ -12,15 +12,19 @@ página nunca rellena un hueco con una suposición.
 Uso:  python3 generar.py            # escribe docs/index.html y docs/datos.json
 """
 
+import csv
+import io
 import json
 import math
 import re
 import sys
 import time
+import zipfile
 import unicodedata
 from datetime import datetime, timedelta, date
 from html import unescape
 from pathlib import Path
+from xml.etree import ElementTree
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
@@ -157,10 +161,17 @@ def titulares_prensa(maximo=6):
     return salida
 
 
-CLAVES_AVISO = ("aviso", "alerta", "corte", "obras", "trafico", "basura",
-                "limpieza", "suministro", "agua", "carretera", "cierre", "precaucion",
-                "emergencia", "meteorolog", "viento", "lluvia", "nieve", "transporte",
-                "autobus", "aparcamiento", "limpia", "acera", "jardin", "poda")
+# lo que obliga a cambiar de planes; se busca a principio de palabra
+CLAVES_AVISO = ("aviso", "alerta", "corte ", "cortes ", "trafico", "suministro", "cierre", "cerrad",
+                "precaucion", "emergencia", "aparcamiento", "desvio", "obras")
+
+# notas de gabinete: actos, felicitaciones y declaraciones que no cuentan nada útil
+DE_GABINETE = re.compile(r"\b(gregorio|alcalde|edil|concejal|garcia-barroso|delgado|felicita|destaca|"
+                         r"reconoce|agradece|reivindica|respalda|exito de|invita|recalca|lamenta)\b")
+
+
+def es_de_gabinete(titulo):
+    return bool(DE_GABINETE.search(sin_tildes(titulo.lower())))
 
 
 def avisos_municipales(noticias, dias=5):
@@ -171,6 +182,8 @@ def avisos_municipales(noticias, dias=5):
         if date.fromisoformat(n["fecha"]) < limite:
             continue
         texto = sin_tildes(n["titulo"].lower())
+        if es_de_gabinete(texto):
+            continue
         # al principio de palabra: «agua» no debe saltar con «paraguas»
         if any(re.search(r"\b" + c, texto) for c in CLAVES_AVISO):
             salida.append(n)
@@ -305,13 +318,17 @@ def resumen_gasolina(actualizado, estaciones):
     res = {"actualizado": actualizado, "total": len(estaciones), "medias": {}}
     for clave, campo in (("g95", "g95"), ("gasoleo", "ga")):
         con_precio = [e for e in estaciones if e.get(campo)]
-        res[clave] = sorted(con_precio, key=lambda e: (e[campo], e["km"]))[:5]
+        orden = sorted(con_precio, key=lambda e: (e[campo], e["km"]))
+        res[clave] = orden[:5]
+        # cuántas estaciones hay en total a cada uno de los precios que se enseñan
+        res.setdefault("empates", {})[clave] = {
+            str(p): sum(e[campo] == p for e in con_precio) for p in {e[campo] for e in orden[:5]}}
         if con_precio:
             res["medias"][clave] = round(sum(e[campo] for e in con_precio) / len(con_precio), 3)
     return res
 
 
-def agenda(dias=8):
+def agenda(dias=30):
     """Agenda municipal (calendario Stachethemes del Ayuntamiento)."""
     hoy = ahora().date()
     desde, hasta = hoy.isoformat(), (hoy + timedelta(days=dias)).isoformat()
@@ -341,15 +358,17 @@ def agenda(dias=8):
         })
     eventos.sort(key=lambda x: x["inicio"])
     # la agenda repite los eventos de varios días: se muestran una sola vez, con el rango
-    unicos, por_titulo = [], {}
+    unicos, por_titulo, veces = [], {}, {}
     for e in eventos:
         clave = e["titulo"]
+        veces[clave] = veces.get(clave, 0) + 1
         if clave in por_titulo:
             por_titulo[clave]["fin"] = max(por_titulo[clave]["fin"], e["fin"])
             continue
         por_titulo[clave] = e
         unicos.append(e)
-    return unicos
+    # lo que se repite cada semana (una liga, unas clases) es rutina, no un plan
+    return [e for e in unicos if veces[e["titulo"]] < 4]
 
 
 def redondo(v):
@@ -357,35 +376,228 @@ def redondo(v):
 
 
 def tiempo():
+    """AEMET, que es la fuente oficial. Si no responde, Open-Meteo."""
+    try:
+        return tiempo_aemet()
+    except Exception as e:
+        print(f"AEMET no responde ({e}); se usa Open-Meteo", file=sys.stderr)
+        return tiempo_open_meteo()
+
+
+def dibujo_aemet(codigo):
+    """Código de cielo de AEMET ('11n', '43'…) -> nombre del dibujo."""
+    n = int(re.sub(r"\D", "", codigo) or 0)
+    if n in (11, 12):
+        return "luna" if codigo.endswith("n") else "sol" if n == 11 else "claros"
+    if n in (13, 14, 17):
+        return "nube" if codigo.endswith("n") else "claros"
+    for dibujo, codigos in (("lluvia", (23, 24, 25, 26, 43, 44, 45, 46)),
+                            ("nieve", (33, 34, 35, 36, 71, 72, 73, 74)),
+                            ("tormenta", (51, 52, 53, 54, 61, 62, 63, 64)),
+                            ("niebla", (81, 82, 83))):
+        if n in codigos:
+            return dibujo
+    return "nube"
+
+
+def tiempo_aemet():
+    base = "https://www.aemet.es/xml/"
+    diario = ElementTree.fromstring(fetch(base + "municipios/localidad_45165.xml"))
+    horario = ElementTree.fromstring(fetch(base + "municipios_h/localidad_h_45165.xml"))
+    hoy = ahora().date().isoformat()
+
+    def numero(nodo):
+        try:
+            return round(float(nodo.text))
+        except (AttributeError, TypeError, ValueError):
+            return None
+
+    def del_dia(nodo, etiqueta):
+        """El valor del día entero o, si ya no lo dan, el del tramo más largo que quede."""
+        hijos = [h for h in nodo.findall(etiqueta) if (h.text or "").strip()]
+        for tramo in ("00-24", None, "12-24", "00-12", "12-18", "18-24", "06-12", "00-06"):
+            for h in hijos:
+                if h.get("periodo") == tramo:
+                    return h
+        return None
+
+    dias = []
+    for d in diario.iter("dia"):
+        cielo, maxima = del_dia(d, "estado_cielo"), numero(d.find("temperatura/maxima"))
+        if d.get("fecha") < hoy or cielo is None or maxima is None:
+            continue
+        dias.append({"fecha": d.get("fecha"), "cielo": cielo.get("descripcion"),
+                     "icono": dibujo_aemet(cielo.text.rstrip("n")),
+                     "max": maxima, "min": numero(d.find("temperatura/minima")),
+                     "lluvia": numero(del_dia(d, "prob_precipitacion")),
+                     "racha": numero(del_dia(d, "racha_max")), "uv": numero(d.find("uv_max"))})
+
+    horas, lluvias, sol = [], [], {}
+    for d in horario.iter("dia"):
+        fecha = d.get("fecha")
+        if fecha == hoy:
+            sol = {"sale": d.get("orto"), "pone": d.get("ocaso")}
+        cielos = {c.get("periodo"): c for c in d.findall("estado_cielo") if (c.text or "").strip()}
+        for t in d.findall("temperatura"):
+            c = cielos.get(t.get("periodo"))
+            if c is not None and numero(t) is not None:
+                horas.append({"hora": f'{fecha}T{t.get("periodo")}:00', "temp": numero(t),
+                              "cielo": c.get("descripcion"), "icono": dibujo_aemet(c.text)})
+        for p in d.findall("prob_precipitacion"):
+            tramo = p.get("periodo") or ""
+            if numero(p) is None or len(tramo) != 4:
+                continue
+            ini = datetime.fromisoformat(f"{fecha}T{tramo[:2]}:00")
+            fin = datetime.fromisoformat(f"{fecha}T{tramo[2:]}:00")
+            lluvias.append(tramo_lluvia(ini, fin if fin > ini else fin + timedelta(days=1), numero(p)))
+    if not dias or dias[0]["fecha"] != hoy:
+        raise ValueError("la predicción no trae el día de hoy")
+    return {"fuente": "AEMET", "dias": dias, "horas": horas[:60], "lluvias": lluvias, "sol": sol}
+
+
+def tramo_lluvia(ini, fin, p):
+    return {"ini": ini.isoformat(timespec="minutes"), "fin": fin.isoformat(timespec="minutes"), "p": p}
+
+
+# código WMO (Open-Meteo) -> descripción y dibujo
+WMO = {
+    0: ("Despejado", "sol"), 1: ("Poco nuboso", "claros"), 2: ("Nubes y claros", "claros"),
+    3: ("Cubierto", "nube"), 45: ("Niebla", "niebla"), 48: ("Niebla helada", "niebla"),
+    51: ("Llovizna débil", "lluvia"), 53: ("Llovizna", "lluvia"), 55: ("Llovizna fuerte", "lluvia"),
+    56: ("Llovizna helada", "lluvia"), 57: ("Llovizna helada", "lluvia"),
+    61: ("Lluvia débil", "lluvia"), 63: ("Lluvia", "lluvia"), 65: ("Lluvia fuerte", "lluvia"),
+    66: ("Lluvia helada", "lluvia"), 67: ("Lluvia helada", "lluvia"),
+    71: ("Nieve débil", "nieve"), 73: ("Nieve", "nieve"), 75: ("Nieve fuerte", "nieve"),
+    77: ("Nieve granulada", "nieve"),
+    80: ("Chubascos", "lluvia"), 81: ("Chubascos", "lluvia"), 82: ("Chubascos fuertes", "lluvia"),
+    85: ("Chubascos de nieve", "nieve"), 86: ("Chubascos de nieve", "nieve"),
+    95: ("Tormenta", "tormenta"), 96: ("Tormenta con granizo", "tormenta"),
+    99: ("Tormenta fuerte", "tormenta"),
+}
+
+
+def tiempo_open_meteo():
     url = ("https://api.open-meteo.com/v1/forecast?latitude=39.9635&longitude=-4.8308"
-           "&hourly=temperature_2m,weather_code,precipitation_probability,wind_speed_10m"
+           "&hourly=temperature_2m,weather_code,precipitation_probability"
            "&daily=weather_code,temperature_2m_max,temperature_2m_min,"
            "precipitation_probability_max,wind_gusts_10m_max,uv_index_max,sunrise,sunset"
-           "&timezone=Europe%2FMadrid&forecast_days=6")
+           "&timezone=Europe%2FMadrid&forecast_days=7")
     d = fetch_json(url, timeout=25)
     h, dia = d["hourly"], d["daily"]
-    dias = [{
-        "fecha": dia["time"][i],
-        "codigo": dia["weather_code"][i],
-        "max": round(dia["temperature_2m_max"][i]),
-        "min": round(dia["temperature_2m_min"][i]),
-        "lluvia": dia["precipitation_probability_max"][i],
-        "racha": redondo(dia["wind_gusts_10m_max"][i]),
-        "uv": redondo(dia["uv_index_max"][i]),
-        "sale": dia["sunrise"][i][11:16],
-        "pone": dia["sunset"][i][11:16],
-    } for i in range(len(dia["time"]))
-        if dia["temperature_2m_max"][i] is not None and dia["weather_code"][i] is not None]
-    # 48 horas: la página dibuja las 24 siguientes al momento en que se mira
-    horas = [{
-        "hora": h["time"][i],
-        "temp": round(h["temperature_2m"][i]),
-        "codigo": h["weather_code"][i],
-        "lluvia": h["precipitation_probability"][i],
-        "viento": redondo(h["wind_speed_10m"][i]),
-    } for i in range(min(48, len(h["time"])))
-        if h["temperature_2m"][i] is not None and h["weather_code"][i] is not None]
-    return {"dias": dias, "horas": horas, "fuente": "Open-Meteo"}
+    dias, horas, lluvias = [], [], []
+    for i, fecha in enumerate(dia["time"]):
+        if dia["temperature_2m_max"][i] is None or dia["weather_code"][i] is None:
+            continue
+        cielo, icono = WMO.get(dia["weather_code"][i], ("Sin descripción", "nube"))
+        dias.append({"fecha": fecha, "cielo": cielo, "icono": icono,
+                     "max": round(dia["temperature_2m_max"][i]), "min": round(dia["temperature_2m_min"][i]),
+                     "lluvia": dia["precipitation_probability_max"][i],
+                     "racha": redondo(dia["wind_gusts_10m_max"][i]), "uv": redondo(dia["uv_index_max"][i])})
+    for i, hora in enumerate(h["time"][:60]):
+        if h["temperature_2m"][i] is not None and h["weather_code"][i] is not None:
+            cielo, icono = WMO.get(h["weather_code"][i], ("Sin descripción", "nube"))
+            horas.append({"hora": hora, "temp": round(h["temperature_2m"][i]), "cielo": cielo, "icono": icono})
+        if h["precipitation_probability"][i] is not None:
+            ini = datetime.fromisoformat(hora)
+            lluvias.append(tramo_lluvia(ini, ini + timedelta(hours=1), h["precipitation_probability"][i]))
+    sol = {"sale": dia["sunrise"][0][11:16], "pone": dia["sunset"][0][11:16]}
+    return {"fuente": "Open-Meteo", "dias": dias, "horas": horas, "lluvias": lluvias, "sol": sol}
+
+
+def alertas_aemet():
+    """Avisos oficiales (amarillo, naranja, rojo) para la zona Valle del Tajo, donde está Talavera."""
+    url = "https://www.aemet.es/documentos_d/eltiempo/prediccion/avisos/rss/CAP_AFAZ684502_RSS.xml"
+    salida = []
+    for item in ElementTree.fromstring(fetch(url)).iter("item"):
+        # «Aviso. Nivel amarillo. Vientos. Valle del Tajo»
+        partes = [p.strip() for p in (item.findtext("title") or "").split(".")]
+        texto = item.findtext("description") or ""
+        nivel = re.search(r"nivel (amarillo|naranja|rojo)", " ".join(partes), re.I)
+        horas = re.findall(r"(\d{2}):(\d{2}) (\d{2})-(\d{2})-(\d{4})", texto)
+        if partes[0] != "Aviso" or not nivel or len(horas) != 2 or len(partes) < 3:
+            continue
+        ini, fin = (datetime(int(a), int(m), int(d), int(h), int(mi), tzinfo=TZ).isoformat()
+                    for h, mi, d, m, a in horas)
+        salida.append({"nivel": nivel[1].lower(), "que": partes[2], "inicio": ini, "fin": fin})
+    return sorted(salida, key=lambda a: a["inicio"])
+
+
+ESTACION = "35200"           # Talavera de la Reina
+
+
+def trenes():
+    """Trenes de hoy y mañana que paran en Talavera, según los horarios abiertos de Renfe (GTFS)."""
+    crudo = fetch("https://ssl.renfe.com/gtransit/Fichero_AV_LD/google_transit.zip", timeout=60)
+    with zipfile.ZipFile(io.BytesIO(crudo)) as z:
+        def filas(nombre):
+            # Renfe rellena las líneas con espacios hasta un ancho fijo
+            with z.open(nombre) as f:
+                lector = csv.reader(io.TextIOWrapper(f, "utf-8-sig"))
+                cabecera = [c.strip() for c in next(lector)]
+                for fila in lector:
+                    yield dict(zip(cabecera, (c.strip() for c in fila)))
+
+        paradas = {p["stop_id"]: p["stop_name"] for p in filas("stops.txt")}
+        recorridos = {}
+        for p in filas("stop_times.txt"):
+            recorridos.setdefault(p["trip_id"], []).append(p)
+        recorridos = {k: sorted(v, key=lambda p: int(p["stop_sequence"])) for k, v in recorridos.items()
+                      if any(p["stop_id"] == ESTACION for p in v)}
+        servicio = {t["trip_id"]: t["service_id"] for t in filas("trips.txt") if t["trip_id"] in recorridos}
+        activos = set(servicio.values())
+        calendario = {c["service_id"]: c for c in filas("calendar.txt") if c["service_id"] in activos}
+        cambios = {(c["service_id"], c["date"]): c["exception_type"]
+                   for c in filas("calendar_dates.txt") if c["service_id"] in activos}
+
+    semana = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+    salida = {"a_madrid": {}, "desde_madrid": {}, "a_extremadura": {}}
+    for n in (0, 1):
+        dia = ahora().date() + timedelta(days=n)
+        clave = dia.strftime("%Y%m%d")
+        for viaje, ruta in recorridos.items():
+            s = servicio.get(viaje)
+            c, cambio = calendario.get(s), cambios.get((s, clave))
+            circula = cambio == "1" or (cambio != "2" and c is not None and c[semana[dia.weekday()]] == "1"
+                                        and c["start_date"] <= clave <= c["end_date"])
+            if not circula:
+                continue
+            i = next(i for i, p in enumerate(ruta) if p["stop_id"] == ESTACION)
+            aqui, primera, ultima = ruta[i], ruta[0], ruta[-1]
+            nombre = {id(p): paradas.get(p["stop_id"], "") for p in (primera, ultima)}
+            if i < len(ruta) - 1 and aqui.get("pickup_type") != "1":
+                if nombre[id(ultima)].startswith("Madrid"):
+                    anotar_tren(salida["a_madrid"], dia, aqui["departure_time"], ultima["arrival_time"], nombre[id(ultima)])
+                else:
+                    anotar_tren(salida["a_extremadura"], dia, aqui["departure_time"], ultima["arrival_time"], nombre[id(ultima)])
+            if i > 0 and nombre[id(primera)].startswith("Madrid") and aqui.get("drop_off_type") != "1":
+                anotar_tren(salida["desde_madrid"], dia, primera["departure_time"], aqui["arrival_time"], nombre[id(primera)])
+    return {k: sorted(v.values(), key=lambda t: t["sale"]) for k, v in salida.items()}
+
+
+def anotar_tren(trenes_, dia, sale, llega, estacion):
+    """Un mismo tren sale varias veces en el fichero (se parte o se vende por tramos): se junta."""
+    def momento(hora):             # el GTFS admite horas de 24 en adelante
+        h, m = (int(x) for x in hora.split(":")[:2])
+        base = datetime(dia.year, dia.month, dia.day) + timedelta(days=h // 24, hours=h % 24, minutes=m)
+        return base.replace(tzinfo=TZ).isoformat()
+    corto = {"Madrid-Atocha Cercanías": "Atocha", "Madrid-Chamartín-Clara Campoamor": "Chamartín",
+             "Sevilla-Santa Justa": "Sevilla"}.get(estacion, estacion)
+    t = trenes_.setdefault(momento(sale), {"sale": momento(sale), "destinos": []})
+    if corto not in [d["estacion"] for d in t["destinos"]]:
+        t["destinos"].append({"estacion": corto, "llega": momento(llega)})
+        t["destinos"].sort(key=lambda d: d["llega"])
+
+
+def luz():
+    """Precio de la luz de hoy, hora a hora, en la tarifa regulada (PVPC), en céntimos por kWh."""
+    hoy = ahora().date().isoformat()
+    d = fetch_json("https://apidatos.ree.es/es/datos/mercados/precios-mercados-tiempo-real"
+                   f"?start_date={hoy}T00:00&end_date={hoy}T23:59&time_trunc=hour")
+    for serie in d["included"]:
+        if str(serie["id"]) == "1001":
+            return [{"hora": v["datetime"], "c": round(v["value"] / 10, 1)} for v in serie["attributes"]["values"]
+                    if v["datetime"].startswith(hoy)]
+    raise ValueError("no viene la tarifa regulada")
 
 
 # ---------------------------------------------------------------- montaje
@@ -396,7 +608,7 @@ def recolectar():
 
     try:
         noticias = noticias_ayuntamiento()
-        datos["noticias_ayto"] = noticias[:6]
+        datos["noticias_ayto"] = [n for n in noticias if not es_de_gabinete(n["titulo"])][:6]
         datos["avisos"] = avisos_municipales(noticias)
     except Exception as e:
         FALLOS["noticias_ayto"] = str(e)
@@ -445,6 +657,13 @@ def recolectar():
     except Exception as e:
         FALLOS["tiempo"] = str(e)
         datos["tiempo"] = {}
+
+    for clave, fuente, nada in (("alertas", alertas_aemet, []), ("trenes", trenes, {}), ("luz", luz, [])):
+        try:
+            datos[clave] = fuente()
+        except Exception as e:
+            FALLOS[clave] = str(e)
+            datos[clave] = nada
 
     datos["fallos"] = FALLOS
     return datos
@@ -512,7 +731,9 @@ def main():
         "farmacias": len(datos.get("farmacias") or []),
         "gasolina": len((datos.get("gasolina") or {}).get("g95") or []),
         "agenda": len(datos.get("agenda") or []),
-        "tiempo": bool(datos.get("tiempo")),
+        "tiempo": (datos.get("tiempo") or {}).get("fuente"),
+        "trenes": sum(len(v) for v in (datos.get("trenes") or {}).values()),
+        "luz": len(datos.get("luz") or []),
         "fallos": list((datos.get("fallos") or {}).keys()),
     }
     print(json.dumps(resumen, ensure_ascii=False))

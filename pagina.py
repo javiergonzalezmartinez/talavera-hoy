@@ -4,7 +4,7 @@ Monta la página de «Talavera hoy» a partir de los datos ya recogidos.
 
 Aquí no se descarga nada ni se mira el reloj: con los mismos datos sale siempre el
 mismo HTML. Lo que depende de la hora en que alguien abre la página (qué farmacia está
-abierta, qué temperatura toca, si los datos son de ayer) lo resuelve plantilla/pagina.js.
+abierta, qué tren sale ahora, si los datos son de ayer) lo resuelve plantilla/pagina.js.
 """
 
 import json
@@ -21,22 +21,6 @@ URL = "https://javiergonzalezmartinez.github.io/talavera-hoy/"
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
          "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
-
-# código WMO -> (descripción, dibujo)
-WMO = {
-    0: ("Despejado", "sol"), 1: ("Poco nuboso", "claros"), 2: ("Nubes y claros", "claros"),
-    3: ("Cubierto", "nube"), 45: ("Niebla", "niebla"), 48: ("Niebla helada", "niebla"),
-    51: ("Llovizna débil", "lluvia"), 53: ("Llovizna", "lluvia"), 55: ("Llovizna fuerte", "lluvia"),
-    56: ("Llovizna helada", "lluvia"), 57: ("Llovizna helada", "lluvia"),
-    61: ("Lluvia débil", "lluvia"), 63: ("Lluvia", "lluvia"), 65: ("Lluvia fuerte", "lluvia"),
-    66: ("Lluvia helada", "lluvia"), 67: ("Lluvia helada", "lluvia"),
-    71: ("Nieve débil", "nieve"), 73: ("Nieve", "nieve"), 75: ("Nieve fuerte", "nieve"),
-    77: ("Nieve granulada", "nieve"),
-    80: ("Chubascos", "lluvia"), 81: ("Chubascos", "lluvia"), 82: ("Chubascos fuertes", "lluvia"),
-    85: ("Chubascos de nieve", "nieve"), 86: ("Chubascos de nieve", "nieve"),
-    95: ("Tormenta", "tormenta"), 96: ("Tormenta con granizo", "tormenta"),
-    99: ("Tormenta fuerte", "tormenta"),
-}
 
 NUBE = '<path d="M7 18h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.6 4.25 4.25 0 0 0 7 18Z"/>'
 NUBE_ALTA = '<path d="M7 14.5h10.5a3.7 3.7 0 0 0 .5-7.36A5.7 5.7 0 0 0 7 6.8a3.9 3.9 0 0 0 0 7.7Z"/>'
@@ -121,7 +105,7 @@ def dibujo(nombre, clase=""):
 # ---------------------------------------------------------------- piezas
 
 def seccion(ident, titulo, fuente, cuerpo):
-    return (f'<section id="{ident}" class="panel"><header><h2>{escape(titulo)}</h2>'
+    return (f'<section id="{ident}"><header><h2>{escape(titulo)}</h2>'
             f'<p class="fuente">{fuente}</p></header>{cuerpo}</section>')
 
 
@@ -129,203 +113,181 @@ def vacio(texto):
     return f'<p class="vacio">{texto}</p>'
 
 
-def frase_del_dia(datos, fijos):
-    """Lo del día en un par de frases, solo con lo que dicen los datos."""
-    frases = []
-    dias = (datos.get("tiempo") or {}).get("dias") or []
-    if dias and dias[0]["fecha"] == datos["fecha"]:
-        d = dias[0]
-        tono = ("Día de mucho frío" if d["max"] < 7 else "Día frío" if d["max"] < 13 else
-                "Día fresco" if d["max"] < 19 else "Temperatura suave" if d["max"] < 27 else
-                "Día de calor" if d["max"] < 35 else "Día de mucho calor")
-        p = d.get("lluvia")
-        lluvia = ("" if p is None else ", sin lluvia a la vista" if p < 15 else
-                  ", con alguna opción de lluvia" if p < 50 else ", con lluvia probable")
-        frases.append(f'{tono}, entre {d["min"]}° y {d["max"]}°{lluvia}.')
-        if d["min"] <= 0:
-            frases.append("Ojo con el hielo a primera hora.")
-        elif (d.get("racha") or 0) >= 60:
-            frases.append(f'Rachas de viento de hasta {d["racha"]} km/h.')
-        elif (d.get("uv") or 0) >= 8:
-            frases.append("El sol pega fuerte: crema y sombra a mediodía.")
-    hoy = date.fromisoformat(datos["fecha"])
-    for f in fijos["festivos"]:
-        falta = (date.fromisoformat(f["fecha"]) - hoy).days
-        if falta in (0, 1):
-            frases.append(f'{"Hoy" if falta == 0 else "Mañana"} es festivo'
-                          f'{" local" if f.get("local") else ""}: {f["nombre"]}.')
-    return " ".join(frases)
-
-
-def cifras(datos):
-    """Tres datos de un vistazo. Farmacia y temperatura los ajusta la página a la hora real."""
-    celdas = []
-    guardias = datos.get("farmacias") or []
-    if guardias:
-        celdas.append(("farmacias", "Farmacia de guardia", f"{len(guardias)} turnos",
-                       "mira abajo el horario", "c-farmacia"))
-    else:
-        celdas.append(("farmacias", "Farmacia de guardia", "Sin datos", "consulta el Colegio", ""))
-    dias = (datos.get("tiempo") or {}).get("dias") or []
-    if dias:
-        cielo = WMO.get(dias[0]["codigo"], ("", ""))[0]
-        celdas.append(("tiempo", "Tiempo hoy", f'{dias[0]["max"]}° / {dias[0]["min"]}°', cielo, "c-tiempo"))
-    else:
-        celdas.append(("tiempo", "Tiempo", "Sin datos", "", ""))
-    g95 = (datos.get("gasolina") or {}).get("g95") or []
-    if g95:
-        e = g95[0]
-        celdas.append(("gasolina", "Gasolina 95 desde", f'{euros(e["g95"])} €',
-                       f'{capitalizar(e["rotulo"])}, a {euros(e["km"], 1)} km', "c-gasolina"))
-    else:
-        celdas.append(("gasolina", "Gasolina 95", "Sin datos", "", ""))
-    return '<div class="cifras">' + "".join(
-        f'<a href="#{a}"{f" id={i}" if i else ""}><span class="k">{escape(k)}</span>'
-        f'<strong>{escape(v)}</strong><span class="s">{escape(s)}</span></a>'
-        for a, k, v, s, i in celdas) + "</div>"
-
-
 def farmacias(datos):
+    """La primera pantalla: la farmacia abierta. Los turnos que vienen después, en pequeño."""
     lista = datos.get("farmacias") or []
-    fuente = "Colegio de Farmacéuticos de Castilla-La Mancha · " + fecha_corta(date.fromisoformat(datos["fecha"]))
     enlace = '<a href="https://farmaciasdeguardia.cofcam.es/">farmaciasdeguardia.cofcam.es</a>'
     if not lista:
-        return seccion("farmacias", "Farmacias de guardia", fuente,
-                       vacio(f"No hay guardias publicadas para Talavera. Compruébalo en {enlace}."))
+        return ('<section id="farmacias"><h2>Farmacia de guardia</h2>'
+                + vacio(f"No hay guardias publicadas para Talavera. Compruébalo en {enlace}.") + "</section>")
     filas = []
     for f in sorted(lista, key=lambda f: (f.get("inicio") or "", f["hora_inicio"])):
-        # «ENRIQUE MARTIN AMAGO (FARMACIA CAPITAN)»: manda la calle, que es lo que se busca
-        nombre = capitalizar(f["nombre"]).replace("(Farmacia", "(farmacia")
         calle = direccion(f["direccion"])
+        nombre = capitalizar(f["nombre"])
+        # «Enrique Martin Amago (Farmacia Capitan)»: el nombre del local ayuda más que el del titular
+        local = re.search(r"\((Farmacia [^)]+)\)", nombre)
+        nombre = local[1] if local else "Farmacia " + nombre
         tel = f.get("telefono") or f.get("telefono2") or ""
-        noche = f["turno"] == "noche"
         horas = ""
         if f.get("inicio") and f.get("fin"):
             horas = f' data-ini="{escape(f["inicio"])}" data-fin="{escape(f["fin"])}"'
-        localizada = ('<p class="ojo">Guardia localizada: llama antes de ir.</p>'
-                      if f.get("localizada") else "")
         filas.append(
-            f'<li class="farmacia"{horas} data-calle="{escape(calle)}">'
-            f'<div><h3>{escape(calle)}</h3><p class="meta">{escape(nombre)}</p>'
-            f'<p class="turno">{dibujo("luna" if noche else "sol")}'
-            f'<span>{"Noche" if noche else "Día"}, de {escape(f["hora_inicio"])} a {escape(f["hora_fin"])}</span>'
-            f'<span class="estado" hidden></span></p>{localizada}</div>'
-            '<p class="botones">'
+            f'<li{horas} data-calle="{escape(calle)}"><div><h3>{escape(calle)}</h3>'
+            f'<p><span class="cuando">De {escape(f["hora_inicio"])} a {escape(f["hora_fin"])}</span>'
+            f'<span class="local"> · {escape(nombre)}</span></p>'
+            + ("<p><b>Guardia localizada: llama antes de ir.</b></p>" if f.get("localizada") else "")
+            + '</div><p class="botones">'
             + (f'<a class="boton lleno" href="tel:{escape(re.sub(r"[^0-9+]", "", tel))}">Llamar'
-               f'<small>{escape(telefono(tel))}</small></a>' if tel else "")
+               f'<span class="numero"> {escape(telefono(tel))}</span></a>' if tel else "")
             + f'<a class="boton" href="{escape(mapa("Farmacia, " + calle + ", Talavera de la Reina"))}">Cómo ir</a>'
             '</p></li>')
-    return seccion("farmacias", "Farmacias de guardia", fuente,
-                   f'<p id="sin-guardia" class="ojo" hidden>Estos turnos ya han terminado. Mira la guardia actual en {enlace}.</p>'
-                   f'<ul class="lista">{"".join(filas)}</ul>')
+    return ('<section id="farmacias"><h2>Farmacia de guardia</h2>'
+            f'<p id="sin-guardia" hidden>Los turnos que tenemos ya han terminado. Mira la guardia actual en {enlace}.</p>'
+            f'<ul>{"".join(filas)}</ul></section>')
+
+
+def alertas(datos):
+    """Avisos oficiales de AEMET. Si no hay, no ocupan sitio."""
+    filas = []
+    for a in datos.get("alertas") or []:
+        ini, fin = datetime.fromisoformat(a["inicio"]), datetime.fromisoformat(a["fin"])
+        filas.append(f'<li class="{escape(a["nivel"])}" data-hasta="{escape(a["fin"])}">'
+                     f'<b>Aviso {escape(a["nivel"])} por {escape(a["que"].lower())}</b> '
+                     f'{DIAS[ini.weekday()]} {ini.day}, de {ini:%H:%M} a {fin:%H:%M}'
+                     f'{"" if fin.date() == ini.date() else f" del {DIAS[fin.weekday()]}"}. '
+                     '<a href="https://www.aemet.es/es/eltiempo/prediccion/avisos?l=684502">AEMET</a></li>')
+    return f'<ul class="alertas">{"".join(filas)}</ul>' if filas else ""
 
 
 def el_tiempo(datos):
     t = datos.get("tiempo") or {}
     if not t.get("dias"):
-        return seccion("tiempo", "El tiempo", "Open-Meteo",
-                       vacio("No se pudo consultar la predicción esta mañana."))
+        return seccion("tiempo", "El tiempo", "AEMET", vacio("No se pudo consultar la predicción esta mañana."))
     filas = []
-    dias = t["dias"]
-    suelo, techo = min(d["min"] for d in dias), max(d["max"] for d in dias)
-    ancho = max(1, techo - suelo)
-    for i, d in enumerate(dias):
+    for i, d in enumerate(t["dias"]):
         f = date.fromisoformat(d["fecha"])
-        nombre = "Hoy" if i == 0 else "Mañana" if i == 1 else DIAS[f.weekday()].capitalize()
-        cielo, ic = WMO.get(d["codigo"], ("Sin descripción", "nube"))
-        izq, der = (d["min"] - suelo) / ancho * 100, (techo - d["max"]) / ancho * 100
-        lluvia = f'{d["lluvia"]}%' if d.get("lluvia") is not None else "–"
+        dia = DIAS[f.weekday()].capitalize()
+        nombre = "Hoy" if i == 0 else "Mañana" if i == 1 else dia
+        extra = []
+        if (d.get("lluvia") or 0) >= 10:
+            extra.append(f'lluvia {d["lluvia"]}%')
+        if (d.get("racha") or 0) >= 50:
+            extra.append(f'rachas de {d["racha"]} km/h')
+        if (d.get("uv") or 0) >= 8:
+            extra.append(f'sol muy fuerte (UV {d["uv"]})')
         filas.append(
-            f'<li data-fecha="{d["fecha"]}" data-dia="{DIAS[f.weekday()].capitalize()}"><span class="dia">{nombre}</span>'
-            f'{dibujo(ic)}<span class="cielo">{escape(cielo)}</span>'
-            f'<span class="llu" title="Probabilidad de lluvia">{dibujo("gota")}{lluvia}</span>'
-            f'<span class="rango"><b class="min">{d["min"]}°</b><i><u style="left:{izq:.0f}%;right:{der:.0f}%"></u></i>'
-            f'<b>{d["max"]}°</b></span></li>')
-    extras = []
-    if dias[0].get("sale"):
-        extras.append(f'Sale el sol a las {dias[0]["sale"]} y se pone a las {dias[0]["pone"]}')
-    if dias[0].get("racha") is not None:
-        extras.append(f'rachas de hasta {dias[0]["racha"]} km/h')
-    if dias[0].get("uv") is not None:
-        extras.append(f'índice UV máximo {dias[0]["uv"]}')
-    pie = f'<p class="nota">Hoy: {", ".join(extras)[0].lower() + ", ".join(extras)[1:]}.</p>' if extras else ""
-    horas = ""
-    if t.get("horas"):
-        horas = ('<div id="horas" hidden><h3 class="sub">Próximas 24 horas</h3>'
-                 '<div class="grafica" id="g-temp"></div><p class="nota" id="t-lluvia"></p>'
-                 '<div class="grafica" id="g-lluvia"></div>'
-                 '<details><summary>Ver hora a hora</summary><div class="tabla"><table><thead><tr>'
-                 '<th>Hora</th><th>Cielo</th><th>Temp.</th><th>Lluvia</th><th>Viento</th></tr></thead>'
-                 '<tbody></tbody></table></div></details></div>')
-    return seccion("tiempo", "El tiempo",
-                   f'Open-Meteo · predicción de las {datetime.fromisoformat(datos["generado"]):%H:%M}',
-                   f'{horas}<ul class="dias">{"".join(filas)}</ul>{pie}')
+            f'<li data-fecha="{d["fecha"]}" data-dia="{dia}"><b class="dia">{nombre}</b>{dibujo(d["icono"])}'
+            f'<span class="cielo">{escape(d["cielo"])}'
+            + (f'<small>{", ".join(extra)}</small>' if extra else "")
+            + f'</span><span class="temp"><b>{d["max"]}°</b> {d["min"]}°</span></li>')
+    sol = t.get("sol") or {}
+    pie = f'<p class="nota">El sol sale a las {sol["sale"]} y se pone a las {sol["pone"]}.</p>' if sol.get("sale") else ""
+    return seccion("tiempo", "El tiempo", escape(t.get("fuente") or ""),
+                   '<div id="ahora-tiempo" hidden><p class="grande"><span id="t-ico"></span><b id="t-temp"></b>'
+                   '<span><span id="t-cielo"></span><small id="t-hora"></small></span></p><p id="t-lluvia"></p><div class="grafica" id="g-temp"></div></div>'
+                   f'<ul class="dias">{"".join(filas)}</ul>{pie}')
 
 
-def hace(texto, hoy):
-    """'28/12/2026 12:53' -> 'precio de hace 3 días'"""
-    m = re.match(r"(\d{1,2})/(\d{1,2})/(\d{4})(?:\s+(\d{1,2}:\d{2}))?", texto or "")
-    if not m:
+def trenes(datos):
+    t = datos.get("trenes") or {}
+    if not any(t.values()):
+        if "trenes" in (datos.get("fallos") or {}):
+            return seccion("trenes", "Trenes", "Renfe", vacio(
+                'Esta mañana no se pudieron leer los horarios. Míralos en <a href="https://www.renfe.com/">renfe.com</a>.'))
         return ""
-    n = (hoy - date(int(m[3]), int(m[2]), int(m[1]))).days
-    return ("precio de hoy" if n <= 0 else "precio de ayer" if n == 1 else f"precio de hace {n} días")
+    pestanas, paneles = [], []
+    for clave, titulo in (("a_madrid", "A Madrid"), ("desde_madrid", "Desde Madrid"), ("a_extremadura", "A Extremadura")):
+        filas = []
+        for tren in t.get(clave) or []:
+            sale = datetime.fromisoformat(tren["sale"])
+            destinos = " y ".join(f'{escape(d["estacion"])} <span class="llega">{d["llega"][11:16]}</span>'
+                                  if clave == "a_extremadura" else escape(d["estacion"]) for d in tren["destinos"])
+            llega = datetime.fromisoformat(tren["destinos"][0]["llega"])
+            minutos = int((llega - sale).total_seconds() // 60)
+            if clave == "a_extremadura":
+                medio = destinos
+            else:
+                medio = f'llega a las {llega:%H:%M}<span class="llega"> · {minutos // 60} h {minutos % 60:02d}</span>'
+            lugar = "" if clave == "a_extremadura" else f'<span class="estacion">{destinos}</span>'
+            filas.append(f'<li data-sale="{tren["sale"]}"><b>{sale:%H:%M}</b><span>{medio}</span>{lugar}</li>')
+        if filas:
+            pestanas.append(f'<button type="button" aria-pressed="false" data-ver="{clave}">{titulo}</button>')
+            paneles.append(f'<div data-panel="{clave}"><h3 class="sub">{titulo}</h3><ol class="horario">{"".join(filas)}</ol>'
+                           '<p class="nota fin" hidden></p></div>')
+    return seccion("trenes", "Próximos trenes", "Renfe, horario previsto",
+                   f'<div class="selector" data-guardar="tren" hidden>{"".join(pestanas)}</div>{"".join(paneles)}'
+                   '<button type="button" class="mas" id="mas-trenes" hidden>Ver más trenes</button>')
 
 
 def gasolina(datos, historico):
     g = datos.get("gasolina") or {}
     if not g.get("g95") and not g.get("gasoleo"):
-        return seccion("gasolina", "Gasolina más barata", "Ministerio (MITECO)",
-                       vacio('La fuente oficial de precios no respondió esta mañana. Consúltala en '
+        return seccion("gasolina", "Gasolina", "Ministerio",
+                       vacio('El Ministerio no dio los precios esta mañana. Consúltalos en '
                              '<a href="https://geoportalgasolineras.es/">geoportalgasolineras.es</a>.'))
-    hoy = date.fromisoformat(datos["fecha"])
     previos = [k for k in sorted(historico) if k < datos["fecha"]]
     paneles, pestanas = [], []
     for clave, campo, titulo in (("g95", "g95", "Gasolina 95"), ("gasoleo", "ga", "Diésel")):
         lista = g.get(clave) or []
         if not lista:
             continue
-        media = (g.get("medias") or {}).get(clave)
-        filas = []
+        # mismo precio, un solo titular: repetirlo en cada estación no dice nada nuevo
+        grupos = {}
         for e in lista:
-            pueblo = ("" if "TALAVERA" in sin_tildes(e["localidad"].upper())
-                      else ", " + capitalizar(e["localidad"]))
-            detalle = " · ".join(x for x in (f'a {euros(e["km"], 1)} km', hace(e.get("hora"), hoy)) if x)
-            filas.append(
-                f'<li><a href="{escape(mapa(str(e["lat"]) + "," + str(e["lon"])))}">'
-                f'<span><b>{escape(capitalizar(e["rotulo"]))}</b>'
-                f'<span class="meta">{escape(direccion(e["direccion"]))}{escape(pueblo)}</span>'
-                f'<span class="meta">{escape(detalle)}</span></span>'
-                f'<span class="precio">{euros(e[campo])}<small> €/l</small></span></a></li>')
-        cambio = ""
+            grupos.setdefault(e[campo], []).append(e)
+        bloques = []
+        for precio, estaciones in list(grupos.items())[:3]:
+            total = max(((g.get("empates") or {}).get(clave) or {}).get(str(precio), 0), len(estaciones))
+            en = "en una gasolinera" if total == 1 else f"en {total} gasolineras"
+            if total > len(estaciones):
+                en += ". Las más cercanas:"
+            filas = "".join(
+                f'<li><a href="{escape(mapa(str(e["lat"]) + "," + str(e["lon"])))}"><b>{escape(capitalizar(e["rotulo"]))}</b>'
+                f'<span class="calle">{escape(direccion(e["direccion"]))}'
+                + ("" if "TALAVERA" in sin_tildes(e["localidad"].upper()) else ", " + escape(capitalizar(e["localidad"])))
+                + f'</span><span class="km">{euros(e["km"], 1)} km</span></a></li>' for e in estaciones[:4])
+            bloques.append(f'<p class="precio"><b>{euros(precio)}</b> €/l <span>{en}</span></p><ul class="estaciones">{filas}</ul>')
+        minimo, media = lista[0][campo], (g.get("medias") or {}).get(clave)
+        frases = []
+        if media and media > minimo:
+            frases.append(f"Llenar 50 litros: {euros(50 * minimo, 2)} €, unos {euros(50 * (media - minimo), 2)} € "
+                          "menos que en una de precio medio.")
         if previos and (historico[previos[-1]].get(clave) or {}).get("min"):
             antes = date.fromisoformat(previos[-1])
-            dif = round((lista[0][campo] - historico[previos[-1]][clave]["min"]) * 100, 1)
-            cuando = "ayer" if (hoy - antes).days == 1 else f"el {fecha_corta(antes)}"
-            cambio = (f"La más barata cuesta lo mismo que {cuando}." if dif == 0 else
-                      f'La más barata {"sube" if dif > 0 else "baja"} {euros(abs(dif), 1)} céntimos respecto a {cuando}.')
+            dif = round((minimo - historico[previos[-1]][clave]["min"]) * 100, 1)
+            cuando = ("ayer" if (date.fromisoformat(datos["fecha"]) - antes).days == 1 else f"el {fecha_corta(antes)}")
+            frases.append(f"Igual que {cuando}." if dif == 0 else
+                          f'{"Sube" if dif > 0 else "Baja"} {euros(abs(dif), 1)} céntimos desde {cuando}.')
         serie = [{"f": k, "v": v[clave]["min"]} for k, v in sorted(historico.items())
                  if (v.get(clave) or {}).get("min")][-60:]
-        evolucion = ""
-        if len(serie) >= 5:
-            evolucion = ('<h3 class="sub">El mínimo, día a día (€/l)</h3>'
-                         f'<div class="grafica historico" data-serie="{escape(json.dumps(serie))}"></div>')
-        deposito = ""
-        if media and media > lista[0][campo]:
-            deposito = (f'<p class="deposito" data-min="{lista[0][campo]}" data-media="{media}">'
-                        f'Llenar <output>50</output> litros en la más barata cuesta <b class="total">{euros(50 * lista[0][campo], 2)} €</b>, '
-                        f'<b class="ahorro">{euros(50 * (media - lista[0][campo]), 2)} €</b> menos que en una de precio medio ({euros(media)} €/l).'
-                        '<input type="range" min="10" max="90" step="5" value="50" aria-label="Litros del depósito"></p>')
+        evolucion = (f'<h3 class="sub">El precio más bajo de cada día</h3><div class="grafica historico" '
+                     f'data-serie="{escape(json.dumps(serie))}"></div>' if len(serie) >= 7 else "")
         pestanas.append(f'<button type="button" aria-pressed="false" data-ver="{clave}">{titulo}</button>')
-        paneles.append(f'<div class="carburante" data-carburante="{clave}"><h3 class="sub">{titulo}</h3>'
-                       f'<ol class="precios">{"".join(filas)}</ol>{deposito}'
-                       + (f'<p class="nota">{cambio}</p>' if cambio else "") + evolucion + '</div>')
+        paneles.append(f'<div data-panel="{clave}"><h3 class="sub">{titulo}</h3>{"".join(bloques)}'
+                       f'<p class="nota">{" ".join(frases)}</p>{evolucion}</div>')
     m = re.search(r"(\d{1,2})/(\d{1,2})/\d{4}\s+(\d{1,2}:\d{2})", g.get("actualizado") or "")
-    sello = "Ministerio (MITECO)" + (f" · informe del {int(m[1])} {MESES[int(m[2]) - 1][:3]}, {m[3]}" if m else "")
-    selector = f'<div class="selector" hidden>{"".join(pestanas)}</div>' if len(pestanas) > 1 else ""
-    return seccion("gasolina", "Gasolina más barata", sello,
-                   selector + "".join(paneles) +
-                   f'<p class="nota">Entre {g.get("total", 0)} estaciones a menos de 15 km del centro. '
-                   'A igual precio, primero la más cercana. El precio lo declara cada estación.</p>')
+    return seccion("gasolina", "Gasolina", "Ministerio" + (f", {m[3]}" if m else ""),
+                   f'<div class="selector" data-guardar="carburante" hidden>{"".join(pestanas)}</div>{"".join(paneles)}')
+
+
+def horas_seguidas(precios, cuantas, mejor):
+    """El tramo de horas seguidas más barato (min) o más caro (max)."""
+    tramos = [(sum(p["c"] for p in precios[i:i + cuantas]) / cuantas, i) for i in range(len(precios) - cuantas + 1)]
+    media, i = mejor(tramos)
+    return media, int(precios[i]["hora"][11:13]), int(precios[i]["hora"][11:13]) + cuantas
+
+
+def luz(datos):
+    precios = datos.get("luz") or []
+    if len(precios) < 23:          # 23 y 25 horas, los días de cambio de hora
+        return ""
+    barato, b1, b2 = horas_seguidas(precios, 2, min)
+    caro, c1, c2 = horas_seguidas(precios, 3, max)
+    serie = json.dumps([[p["hora"], p["c"]] for p in precios], separators=(",", ":"))
+    return seccion("luz", "La luz", "Red Eléctrica, tarifa regulada",
+                   f'<p>Lo más barato, <b>de {b1} a {b2} h</b> ({euros(barato, 1)} cént/kWh). '
+                   f'Lo más caro, <b>de {c1} a {c2} h</b> ({euros(caro, 1)}).</p>'
+                   f'<div class="grafica" id="g-luz" data-serie="{escape(serie)}"></div>')
 
 
 STOP = {"para", "con", "los", "las", "del", "por", "una", "unos", "unas", "que", "como",
@@ -340,18 +302,14 @@ def _clave(t):
 
 
 def _repetida(clave, vistas):
-    return any(len(clave & v) >= 3 and len(clave & v) / max(1, min(len(clave), len(v))) >= 0.6
+    return any(len(clave & v) >= 2 and len(clave & v) / max(1, min(len(clave), len(v))) >= 0.5
                for v in vistas)
 
 
 def noticias(datos):
-    vistas, avisos, filas = [], [], []
-    for a in datos.get("avisos") or []:
-        vistas.append(_clave(a["titulo"]))
-        avisos.append(f'<li><a href="{escape(a["url"])}">{escape(a["titulo"])}</a>'
-                      f'<span class="meta">Ayuntamiento · {fecha_corta(date.fromisoformat(a["fecha"]))}</span></li>')
+    vistas, filas = [], []
 
-    def anadir(lista, medio, tope):
+    def anadir(lista, medio, tope, clase=""):
         for n in lista or []:
             if tope <= 0:
                 return
@@ -360,78 +318,83 @@ def noticias(datos):
                 continue
             vistas.append(k)
             tope -= 1
-            cuando = f' · {fecha_corta(date.fromisoformat(n["fecha"]))}' if n.get("fecha") else ""
-            filas.append(f'<li><a href="{escape(n["url"])}">{escape(n["titulo"])}</a>'
+            cuando = f', {fecha_corta(date.fromisoformat(n["fecha"]))}' if n.get("fecha") else ""
+            filas.append(f'<li{clase}><a href="{escape(n["url"])}">{escape(n["titulo"])}</a> '
                          f'<span class="meta">{medio}{cuando}</span></li>')
-    anadir(datos.get("prensa"), "La Tribuna de Talavera", 4)
-    anadir(datos.get("noticias_ayto"), "Ayuntamiento", 3)
-    cuerpo = ""
-    if avisos:
-        cuerpo += f'<div class="avisos"><h3>Avisos</h3><ul>{"".join(avisos)}</ul></div>'
-    if filas:
-        cuerpo += f'<ul class="lista titulares">{"".join(filas)}</ul>'
-    return seccion("noticias", "Qué se cuenta", "La Tribuna y el Ayuntamiento",
-                   cuerpo or vacio("Esta mañana no se han podido leer los titulares."))
+    anadir(datos.get("avisos"), "Aviso del Ayuntamiento", 2, ' class="aviso"')
+    anadir(datos.get("prensa"), "La Tribuna", 5)
+    anadir(datos.get("noticias_ayto"), "Ayuntamiento", 6 - len(filas) if len(filas) < 5 else 2)
+    if not filas:
+        return ""
+    return seccion("noticias", "Titulares", "", f'<ul class="titulares">{"".join(filas)}</ul>')
 
 
-def agenda(datos):
-    nota = ('<p class="nota">La agenda municipal no recoge todos los actos de la ciudad. '
-            '<a href="https://talavera.es/agenda/">Ver la agenda completa</a>.</p>')
+def planes(datos, fijos, dias=7):
+    """Lo que hay para hacer en los próximos días: actos con hora, visitas y mercadillo."""
     hoy = date.fromisoformat(datos["fecha"])
-    filas = []
-    for e in (datos.get("agenda") or [])[:8]:
+    festivos = {f["fecha"]: f for f in fijos["festivos"]}
+    sustituidos = [c["sustituye"] for c in fijos["citas"] if c.get("sustituye")]
+    actos = []                     # (día, hora, título, detalle, enlace)
+    for c in fijos["citas"]:
+        ini = datetime.fromisoformat(c["inicio"])
+        actos.append((ini.date(), f"{ini:%H:%M}", c["titulo"], c["detalle"], c["fuente"]))
+    for e in datos.get("agenda") or []:
         try:
             ini, fin = datetime.fromisoformat(e["inicio"]), datetime.fromisoformat(e["fin"])
         except ValueError:
             continue
-        varios = fin.date() > ini.date()
-        # algo de varios días que ya empezó se enseña con el día de hoy
-        d = max(ini.date(), hoy) if varios else ini.date()
-        cuando = [] if e["todo_el_dia"] or d != ini.date() else [f"{ini:%H:%M} h"]
-        if varios:
-            cuando.append(f"hasta el {fin.day} de {MESES[fin.month - 1]}")
-        elif e["todo_el_dia"]:
-            cuando.append("todo el día")
-        if e.get("lugar"):
-            cuando.append(e["lugar"])
-        res = (e.get("resumen") or "").strip(' "«»')
-        # solo la primera frase: el resto suele ser el horario del cartel
-        res = res.split(". ")[0].strip().rstrip(".")
-        if len(res) < 24 or len(res) > 90 or _clave(res) <= _clave(e["titulo"]):
-            res = ""
-        filas.append(
-            f'<li><time datetime="{d.isoformat()}"><b>{d.day}</b>{MESES[d.month - 1][:3]}</time>'
-            f'<div><h3>{escape(e["titulo"])}</h3>'
-            f'<p class="meta"><span data-fecha="{d.isoformat()}">{DIAS[d.weekday()].capitalize()}</span>'
-            f'{"".join(" · " + escape(c) for c in cuando)}</p>'
-            + (f'<p class="meta">{escape(res)}</p>' if res else "") + '</div></li>')
-    cuerpo = (f'<ul class="lista agenda">{"".join(filas)}</ul>' if filas
-              else vacio("No hay actos publicados para esta semana."))
-    return seccion("agenda", "Agenda de la semana", "Ayuntamiento de Talavera", cuerpo + nota)
-
-
-def festivos(datos, fijos):
-    hoy = datos["fecha"]
-    filas = [f'<li data-festivo="{f["fecha"]}"><b>{escape(f["nombre"])}</b>'
-             f'<span class="meta">{DIAS[d.weekday()].capitalize()} {d.day} de {MESES[d.month - 1]}'
-             f'{" · fiesta local" if f.get("local") else ""}</span><span class="falta"></span></li>'
-             for f in fijos["festivos"] if f["fecha"] >= hoy
-             for d in [date.fromisoformat(f["fecha"])]][:4]
-    if not filas:
-        return ""
-    return seccion("festivos", "Próximos festivos", "Calendario laboral de Castilla-La Mancha y fiestas locales",
-                   f'<ul class="lista festivos">{"".join(filas)}</ul>')
+        if any(s in sin_tildes(e["titulo"]).upper() for s in sustituidos):
+            continue
+        hasta = f"Hasta el {fin.day} de {MESES[fin.month - 1]}. " if fin.date() > ini.date() else ""
+        actos.append((max(ini.date(), hoy) if hasta else ini.date(), "" if e["todo_el_dia"] else f"{ini:%H:%M}",
+                      e["titulo"], hasta + (e.get("lugar") or ""), e["url"]))
+    por_dia = {}
+    for d, hora, titulo, detalle, enlace in sorted(actos, key=lambda a: (a[0], a[1] or "99")):
+        if hoy <= d < hoy + timedelta(days=dias):
+            por_dia.setdefault(d, []).append(
+                f'<li data-inicio="{d.isoformat()}T{hora}"><b class="hora">{hora}</b><div><a href="{escape(enlace)}">{escape(titulo)}</a>'
+                + (f'<p>{escape(detalle)}</p>' if detalle else "") + '</div></li>')
+    bloques = []
+    for d in sorted(set(por_dia) | {date.fromisoformat(f) for f in festivos
+                                    if hoy.isoformat() <= f < (hoy + timedelta(days=dias)).isoformat()}):
+        nombre = f"{DIAS[d.weekday()].capitalize()} {d.day}"
+        f = festivos.get(d.isoformat())
+        fiesta = f' <span class="festivo">Festivo{" local" if f.get("local") else ""}: {escape(f["nombre"])}</span>' if f else ""
+        actos_dia = "".join(por_dia.get(d, []))
+        bloques.append(f'<div class="jornada" data-fecha="{d.isoformat()}"><h3><span class="dia">{nombre}</span>{fiesta}</h3>'
+                       + (f'<ul>{actos_dia}</ul>' if actos_dia else "") + '</div>')
+    # lo que abre varios días se cuenta una vez, y solo si abre alguno de los próximos
+    semana = [hoy + timedelta(days=n) for n in range(dias)]
+    visitas = [v for v in fijos["visitas"] if any(
+        d.weekday() in v["dias"] and d.isoformat() <= v.get("hasta", "9999")
+        and not (v.get("sin_festivos") and d.isoformat() in festivos) for d in semana)]
+    if visitas:
+        bloques.append('<div class="visitas"><h3>Esta semana también</h3><ul>' + "".join(
+            f'<li><a href="{escape(v["fuente"])}">{escape(v["titulo"])}</a>'
+            f'<p>{escape(". ".join(x for x in (v["detalle"], v["cuando"]) if x))}.</p></li>' for v in visitas) + '</ul></div>')
+    siguiente = next((f for f in fijos["festivos"] if f["fecha"] >= (hoy + timedelta(days=dias)).isoformat()), None)
+    pie = ""
+    if siguiente:
+        d = date.fromisoformat(siguiente["fecha"])
+        pie = (f'{"Después, el siguiente" if any(f in festivos for f in [x.isoformat() for x in por_dia]) else "El próximo"} festivo es el '
+               f'{d.day} de {MESES[d.month - 1]}: {siguiente["nombre"]}. ')
+    return seccion("planes", "Planes", "", ("".join(bloques) or vacio("No hay actos apuntados para esta semana.")) +
+                   f'<p class="nota">{escape(pie)}<a href="https://talavera.es/agenda/">Agenda municipal</a></p>')
 
 
 def telefonos(fijos):
-    filas = "".join(
-        f'<li><a href="tel:{t["numero"]}"><span>{escape(t["nombre"])}</span><b>{escape(telefono(t["numero"]))}</b></a></li>'
-        for t in fijos["telefonos"])
-    return ('<section id="telefonos" class="telefonos"><h2>Teléfonos a mano</h2>'
-            f'<ul>{filas}</ul></section>')
+    filas = "".join(f'<li><a href="tel:{t["numero"]}">{escape(t["nombre"])}<b>{escape(telefono(t["numero"]))}</b></a></li>'
+                    for t in fijos["telefonos"])
+    return f'<section id="telefonos"><header><h2>Teléfonos</h2></header><ul>{filas}</ul></section>'
 
 
 # ---------------------------------------------------------------- página
+
+NOMBRES = {"noticias_ayto": "las noticias del Ayuntamiento", "prensa": "La Tribuna",
+           "farmacias": "las farmacias de guardia", "gasolina": "los precios de la gasolina",
+           "agenda": "la agenda municipal", "tiempo": "la predicción del tiempo",
+           "alertas": "los avisos de AEMET", "trenes": "los trenes", "luz": "el precio de la luz"}
+
 
 def render(datos, historico=None):
     fijos = json.loads((RAIZ / "datos_fijos.json").read_text(encoding="utf-8"))
@@ -439,38 +402,27 @@ def render(datos, historico=None):
     js = (RAIZ / "plantilla" / "pagina.js").read_text(encoding="utf-8")
     hoy = date.fromisoformat(datos["fecha"])
     generado = datetime.fromisoformat(datos["generado"])
-
     fallos = datos.get("fallos") or {}
-    aviso = ""
+    faltan = ""
     if fallos:
-        nombres = {"noticias_ayto": "las noticias del Ayuntamiento", "prensa": "la prensa local",
-                   "farmacias": "las farmacias de guardia", "gasolina": "los precios de carburante",
-                   "agenda": "la agenda municipal", "tiempo": "la predicción del tiempo"}
-        aviso = (f'<p class="ojo">Esta mañana no se pudo leer {", ".join(nombres.get(k, k) for k in fallos)}. '
-                 'Lo que falta, falta: no se rellena con estimaciones.</p>')
-
-    para_js = {
-        "fecha": datos["fecha"],
-        "horas": (datos.get("tiempo") or {}).get("horas") or [],
-        "cielos": {str(k): v for k, v in WMO.items()},
-        "url": URL,
-    }
+        faltan = (f'<p>Esta mañana no se pudo leer: {", ".join(NOMBRES.get(k, k) for k in fallos)}. '
+                  'Lo que falta, falta: no se rellena con estimaciones.</p>')
+    t = datos.get("tiempo") or {}
+    para_js = {"fecha": datos["fecha"], "horas": t.get("horas") or [], "lluvias": t.get("lluvias") or [], "url": URL}
     incrustado = json.dumps(para_js, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     simbolos = "".join(f'<symbol id="i-{k}" viewBox="0 0 24 24">{v}</symbol>' for k, v in SIMBOLOS.items())
-    simbolos += '<symbol id="i-gota" viewBox="0 0 24 24"><path class="g" d="M12 3.5s6 6.4 6 10.6a6 6 0 0 1-12 0C6 9.9 12 3.5 12 3.5Z"/></symbol>'
-    frase = frase_del_dia(datos, fijos)
-    descripcion = ("Farmacias de guardia, gasolina más barata, tiempo, agenda y titulares de "
-                   "Talavera de la Reina, actualizado cada mañana.")
+    descripcion = ("La farmacia de guardia abierta ahora, el tiempo, los próximos trenes, la gasolina más barata, "
+                   "la luz y los planes en Talavera de la Reina.")
 
     return f"""<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Talavera hoy · {escape(fecha_corta(hoy))}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Talavera hoy, {escape(fecha_corta(hoy))}</title>
 <meta name="description" content="{descripcion}">
 <meta name="theme-color" content="#163a86" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1a33" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0f2558" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="{URL}">
 <meta property="og:title" content="Talavera hoy">
 <meta property="og:description" content="{descripcion}">
@@ -488,48 +440,40 @@ def render(datos, historico=None):
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{simbolos}</defs></svg>
-<header class="cabecera">
-  <div class="ancho">
-    <div>
-      <h1>Talavera hoy</h1>
-      <p class="fecha">{escape(fecha_larga(hoy).capitalize())}</p>
-    </div>
-    <p class="sello">Actualizado a las {generado:%H:%M}<button type="button" id="compartir" hidden>Compartir</button></p>
-  </div>
-</header>
+<header class="cabecera"><div class="ancho">
+<div class="titulo"><h1>Talavera hoy</h1><p>{escape(fecha_larga(hoy).rsplit(" de ", 1)[0].capitalize())}</p></div>
+<p id="caducado" hidden></p>
+{farmacias(datos)}
+</div></header>
 <div class="azulejos" aria-hidden="true"></div>
 <main class="ancho">
-<p id="caducado" class="ojo" hidden></p>
-{f'<p class="frase">{escape(frase)}</p>' if frase else ""}
-{cifras(datos)}
-<nav aria-label="Secciones"><a href="#farmacias">Farmacias</a><a href="#tiempo">Tiempo</a><a href="#gasolina">Gasolina</a><a href="#noticias">Noticias</a><a href="#agenda">Agenda</a><a href="#telefonos">Teléfonos</a></nav>
-{aviso}
+{alertas(datos)}
 <div class="columnas">
 <div>
-{farmacias(datos)}
-{gasolina(datos, historico or {})}
-{agenda(datos)}
+{el_tiempo(datos)}
+{planes(datos, fijos)}
+{noticias(datos)}
 </div>
 <div>
-{el_tiempo(datos)}
-{noticias(datos)}
-{festivos(datos, fijos)}
-</div>
-</div>
+{trenes(datos)}
+{gasolina(datos, historico or {})}
+{luz(datos)}
 {telefonos(fijos)}
+</div>
+</div>
 </main>
 <div class="azulejos" aria-hidden="true"></div>
 <footer class="ancho">
-  <p><b>De dónde sale cada dato.</b>
-  <a href="https://farmaciasdeguardia.cofcam.es/">Colegio de Farmacéuticos de Castilla-La Mancha</a>,
-  <a href="https://geoportalgasolineras.es/">Geoportal de carburantes del MITECO</a>,
-  <a href="https://open-meteo.com/">Open-Meteo</a>,
-  <a href="https://talavera.es/noticias/">noticias</a>, <a href="https://talavera.es/agenda/">agenda</a> y
-  <a href="https://talavera.es/telefonos-municipales/">teléfonos</a> del Ayuntamiento y
-  <a href="https://www.latribunadetalavera.es/seccion/-/Talavera">La Tribuna de Talavera</a>.
-  Se recogen cada mañana y pueden cambiar durante el día.</p>
-  <p>Web independiente, no oficial. Hecha por <a href="https://github.com/javiergonzalezmartinez">Javier González Martínez</a>
-  (<a href="https://github.com/javiergonzalezmartinez/talavera-hoy">código</a>).</p>
+<p><button type="button" id="compartir" class="boton lleno" hidden>Compartir lo de hoy</button></p>
+{faltan}
+<p>Actualizado el {hoy.day} de {MESES[hoy.month - 1]} a las {generado:%H:%M}. Los datos se recogen cada mañana de
+<a href="https://farmaciasdeguardia.cofcam.es/">Colegio de Farmacéuticos</a>,
+<a href="https://www.aemet.es/es/eltiempo/prediccion/municipios/talavera-de-la-reina-id45165">AEMET</a>{' y <a href="https://open-meteo.com/">Open-Meteo</a>' if t.get("fuente") == "Open-Meteo" else ""},
+<a href="https://data.renfe.com/">Renfe</a>, <a href="https://geoportalgasolineras.es/">Ministerio</a>,
+<a href="https://www.ree.es/es/datos">Red Eléctrica</a>, <a href="https://talavera.es/noticias/">Ayuntamiento</a> y
+<a href="https://www.latribunadetalavera.es/seccion/-/Talavera">La Tribuna</a>, y pueden cambiar durante el día.</p>
+<p>Web independiente, no oficial. Hecha por <a href="https://github.com/javiergonzalezmartinez">Javier González Martínez</a>
+(<a href="https://github.com/javiergonzalezmartinez/talavera-hoy">código</a>).</p>
 </footer>
 <script type="application/json" id="datos">{incrustado}</script>
 <script>

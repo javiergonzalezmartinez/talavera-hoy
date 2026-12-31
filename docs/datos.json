@@ -1,0 +1,235 @@
+{
+ "generado": "2026-12-31T11:17:52+01:00",
+ "fecha": "2026-12-31",
+ "noticias_ayto": [
+  {
+   "titulo": "La muralla de El Charcón abrirá sus puertas al público todos los fines de semana para acercar el patrimonio histórico de Talavera a vecinos y visitantes",
+   "url": "https://talavera.es/noticias/la-muralla-de-el-charcon-abrira-sus-puertas-al-publico-todos-los-fines-de-semana-para-acercar-el-patrimonio-historico-de-talavera-a-vecinos-y-visitantes/",
+   "fecha": "2026-12-30",
+   "resumen": ""
+  },
+  {
+   "titulo": "El Ayuntamiento pide la colaboración ciudadana para mantener limpia Talavera durante Nochevieja y Año Nuevo",
+   "url": "https://talavera.es/noticias/el-ayuntamiento-pide-la-colaboracion-ciudadana-para-mantener-limpia-talavera-durante-nochevieja-y-ano-nuevo/",
+   "fecha": "2026-12-30",
+   "resumen": ""
+  },
+  {
+   "titulo": "Talavera rinde homenaje a los 150 años del ferrocarril con un mural cerámico",
+   "url": "https://talavera.es/noticias/talavera-rinde-homenaje-a-los-150-anos-del-ferrocarril-con-un-mural-ceramico/",
+   "fecha": "2026-12-29",
+   "resumen": ""
+  },
+  {
+   "titulo": "Éxito de participación en la ruta temática ‘Tradiciones de Navidad’",
+   "url": "https://talavera.es/noticias/exito-de-participacion-en-la-ruta-tematica-tradiciones-de-navidad/",
+   "fecha": "2026-12-28",
+   "resumen": ""
+  },
+  {
+   "titulo": "La San Silvestre bate su récord histórico con más de 4.000 corredores para despedir 2026",
+   "url": "https://talavera.es/noticias/la-san-silvestre-bate-su-record-historico-con-mas-de-4-000-corredores-para-despedir-2026/",
+   "fecha": "2026-12-28",
+   "resumen": ""
+  },
+  {
+   "titulo": "Gregorio felicita a Inma González por el Solete de la Guía Repsol concedido a ‘El Horno de Casilda’",
+   "url": "https://talavera.es/noticias/gregorio-felicita-a-inma-gonzalez-por-el-solete-de-la-guia-repsol-concedido-a-el-horno-de-casilda/",
+   "fecha": "2026-12-28",
+   "resumen": ""
+  }
+ ],
+ "avisos": [
+  {
+   "titulo": "El Ayuntamiento pide la colaboración ciudadana para mantener limpia Talavera durante Nochevieja y Año Nuevo",
+   "url": "https://talavera.es/noticias/el-ayuntamiento-pide-la-colaboracion-ciudadana-para-mantener-limpia-talavera-durante-nochevieja-y-ano-nuevo/",
+   "fecha": "2026-12-30",
+   "resumen": ""
+  }
+ ],
+ "prensa": [
+  {
+   "titulo": "El Tajo cierra el año con un descenso de caudal sobre 2025",
+   "url": "https://www.latribunadetalavera.es/noticia/z6581dce5-72b2-424b-a239e546c91a6f5e/202612/el-tajo-cierra-el-ano-con-un-descenso-de-caudal-sobre-2025"
+  },
+  {
+   "titulo": "El Torneo Solidario de Fútbol Sala vuelve el sábado al 1ºMayo",
+   "url": "https://www.latribunadetalavera.es/noticia/zbbdfe449-d648-42dc-85b8a6a43569d825/202612/el-torneo-solidario-de-futbol-sala-vuelve-el-sabado-al-1-mayo"
+  },
+  {
+   "titulo": "La muralla del Charcón abrirá al público los fines de semana",
+   "url": "https://www.latribunadetalavera.es/noticia/z400b3a5f-c317-4e59-9f63dbf349c1bb79/202612/la-muralla-del-charcon-abrira-al-publico-los-fines-de-semana"
+  },
+  {
+   "titulo": "Los primeros pedidos de Reyes llegan al Hospital de Talavera",
+   "url": "https://www.latribunadetalavera.es/noticia/z509b64c0-b723-4d5a-8203862a797e4a3f/202612/los-primeros-pedidos-de-reyes-llegan-al-hospital-de-talavera"
+  },
+  {
+   "titulo": "El actor Carlos Robles fallece en accidente laboral",
+   "url": "https://www.latribunadetalavera.es/noticia/z5c3ef599-5be6-4c1d-b85855d50fdfcb98/202612/el-actor-carlos-robles-fallece-en-accidente-laboral"
+  },
+  {
+   "titulo": "La Virgen del Prado vuelve a recibir a la ciudad en el camarín",
+   "url": "https://www.latribunadetalavera.es/noticia/zd0339fed-d478-4e6b-88b30cac63fe6d31/202612/la-virgen-del-prado-vuelve-a-recibir-a-la-ciudad-en-el-camarin"
+  }
+ ],
+ "farmacias": [
+  {
+   "nombre": "ENRIQUE MARTIN AMAGO (FARMACIA CAPITAN)",
+   "direccion": "C/ PRADO, 9",
+   "telefono": "925801442",
+   "telefono2": "",
+   "turno": "noche",
+   "hora_inicio": "21:00",
+   "hora_fin": "09:00",
+   "abierta": false,
+   "localizada": false
+  },
+  {
+   "nombre": "JUAN CARLOS MAYO HIERRO",
+   "direccion": "C/TRINIDAD, 20",
+   "telefono": "925805553",
+   "telefono2": "",
+   "turno": "día",
+   "hora_inicio": "09:00",
+   "hora_fin": "21:00",
+   "abierta": true,
+   "localizada": false
+  },
+  {
+   "nombre": "MARIA PAZ FERNANDEZ-LAHERA MARTINEZ",
+   "direccion": "AVDA. DEL PRINCIPE, 41",
+   "telefono": "925807508",
+   "telefono2": "",
+   "turno": "día",
+   "hora_inicio": "09:00",
+   "hora_fin": "21:00",
+   "abierta": true,
+   "localizada": false
+  }
+ ],
+ "gasolina": {
+  "actualizado": "31/12/2026 11:00",
+  "g95": [
+   {
+    "rotulo": "BALLENOIL",
+    "direccion": "POLIGONO SECTOR 7 PARCELA 2, SN",
+    "localidad": "CAZALEGAS",
+    "lat": 39.973389,
+    "lon": -4.752528,
+    "g95": 1.359,
+    "ga": 1.569,
+    "hora": "30/12/2026 10:44",
+    "km": 6.8
+   },
+   {
+    "rotulo": "BALLENOIL",
+    "direccion": "CARRETERA SOTO DE CAZALEGAS SECTOR 9-B, ANTIGUA NV - KM.108,6 KM. 108,6",
+    "localidad": "CAZALEGAS",
+    "lat": 39.976417,
+    "lon": -4.745028,
+    "g95": 1.359,
+    "ga": 1.569,
+    "hora": "30/12/2026 10:44",
+    "km": 7.4
+   },
+   {
+    "rotulo": "BALLENOIL",
+    "direccion": "CARRETERA N-V KM 114 PARQUE COMERCIAL EL GOLF KM. 114",
+    "localidad": "TALAVERA DE LA REINA",
+    "lat": 39.965222,
+    "lon": -4.796472,
+    "g95": 1.359,
+    "ga": 1.569,
+    "hora": "30/12/2026 10:44",
+    "km": 2.9
+   }
+  ],
+  "gasoleo": [
+   {
+    "rotulo": "GAMBA OIL",
+    "direccion": "CALLE ROSA DE LUXEMBURGO, 18",
+    "localidad": "TALAVERA DE LA REINA",
+    "lat": 39.958,
+    "lon": -4.849333,
+    "g95": 1.359,
+    "ga": 1.559,
+    "hora": "30/12/2026 09:31",
+    "km": 1.7
+   },
+   {
+    "rotulo": "SCB TALAVERA",
+    "direccion": "AVENIDA PORTUGAL, 53",
+    "localidad": "TALAVERA DE LA REINA",
+    "lat": 39.957639,
+    "lon": -4.846361,
+    "g95": 1.359,
+    "ga": 1.563,
+    "hora": "28/12/2026 12:53",
+    "km": 1.5
+   },
+   {
+    "rotulo": "BALLENOIL",
+    "direccion": "POLIGONO SECTOR 7 PARCELA 2, SN",
+    "localidad": "CAZALEGAS",
+    "lat": 39.973389,
+    "lon": -4.752528,
+    "g95": 1.359,
+    "ga": 1.569,
+    "hora": "30/12/2026 10:44",
+    "km": 6.8
+   }
+  ],
+  "total": 31
+ },
+ "agenda": [
+  {
+   "titulo": "XLIV SAN SILVESTRE TALAVERA 2026",
+   "inicio": "2026-12-31 16:30:00",
+   "fin": "2026-12-31 16:30:00",
+   "todo_el_dia": false,
+   "lugar": "",
+   "resumen": "SAN SILVESTRE 2026",
+   "url": "https://talavera.es/agenda/"
+  },
+  {
+   "titulo": "XIV LIGA de TENIS Municipal CATEGORIA ORO 2026-2027",
+   "inicio": "2027-01-02 00:00:00",
+   "fin": "2027-01-03 23:55:00",
+   "todo_el_dia": true,
+   "lugar": "",
+   "resumen": "Desde 31 Octubre/2026 a Mayo/2027 Sábados mañana \"Pistas Prado\" 13:30 y/o 11:30 a 9:30 Sábados tardes \" Cuidad deportiva Alameda\"…",
+   "url": "https://talavera.es/agenda/"
+  }
+ ],
+ "tiempo": {
+  "ahora": {
+   "temp": 8,
+   "cielo": "Poco nuboso",
+   "icono": "🌤️",
+   "viento": 7
+  },
+  "dias": [
+   {
+    "fecha": "2026-12-31",
+    "codigo": 3,
+    "cielo": "Cubierto",
+    "icono": "☁️",
+    "max": 12,
+    "min": 5,
+    "lluvia": 0
+   },
+   {
+    "fecha": "2027-01-01",
+    "codigo": 3,
+    "cielo": "Cubierto",
+    "icono": "☁️",
+    "max": 11,
+    "min": 1,
+    "lluvia": 0
+   }
+  ],
+  "fuente": "Open-Meteo"
+ },
+ "fallos": {}
+}

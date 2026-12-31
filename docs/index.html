@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talavera hoy · 31 dic</title>
+<meta name="description" content="Lo que hace falta saber hoy en Talavera de la Reina: farmacias de guardia, gasolina más barata, tiempo, agenda y titulares. Actualizado cada mañana.">
+<meta name="theme-color" content="#17427a">
+<meta property="og:title" content="Talavera hoy">
+<meta property="og:description" content="Farmacias de guardia, gasolina, tiempo, agenda y titulares de Talavera de la Reina, cada mañana.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%2317427a'/><text x='50' y='70' font-size='58' text-anchor='middle' fill='white' font-family='Georgia'>T</text></svg>">
+<style>
+:root{
+  --tinta:#1a1a1f; --suave:#5d5d67; --papel:#f3f1ec; --blanco:#fff;
+  --azul:#17427a; --azul-claro:#e8eef7; --ocre:#a85f12; --linea:#e2ddd3;
+  --verde:#1c6b46;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-variant-numeric:tabular-nums}
+a{color:var(--azul);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:520px;margin:0 auto;padding:0 14px 40px}
+header.topo{background:var(--azul);color:#fff;padding:18px 0 16px}
+header.topo .wrap{padding-bottom:0}
+.kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:31px;line-height:1.05;
+  margin:6px 0 6px;letter-spacing:-.5px}
+.fecha{font-size:14px;opacity:.9}
+.sello{display:inline-flex;align-items:center;gap:6px;margin-top:12px;
+  background:rgba(255,255,255,.14);border-radius:999px;padding:5px 11px;font-size:12px}
+.punto{width:7px;height:7px;border-radius:50%;background:#7ee2a8;display:inline-block}
+.resumen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 6px}
+.resumen div{background:var(--blanco);border:1px solid var(--linea);border-radius:12px;
+  padding:9px 10px}
+.resumen dt{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 3px}
+.resumen dd{margin:0;font-size:14px;font-weight:650;line-height:1.25}
+.resumen .peq{font-weight:400;font-size:12px;color:var(--suave);display:block;margin-top:2px}
+section.tarjeta{background:var(--blanco);border:1px solid var(--linea);border-radius:14px;
+  padding:15px 15px 13px;margin-top:14px}
+section.tarjeta > h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;
+  margin:0;letter-spacing:-.2px}
+.fuente{font-size:11.5px;color:var(--suave);margin:2px 0 0}
+.nombre{font-size:14px;font-weight:650;line-height:1.3}
+.etiquetas{margin-top:7px;display:flex;gap:6px;flex-wrap:wrap}
+.subtitulo{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--suave);
+  margin:14px 0 0;font-weight:600}
+.subtitulo.aviso{color:var(--ocre)}
+.meta.fino{font-size:11px;opacity:.85}
+.min{font-weight:400;color:var(--suave);font-size:15px}
+.nota{font-size:12.5px;color:var(--suave);margin:8px 0 0}
+.vacio{font-size:14px;color:var(--suave);margin:10px 0 2px}
+ul.lista{list-style:none;margin:10px 0 0;padding:0}
+ul.lista li{padding:10px 0;border-top:1px solid var(--linea)}
+ul.lista li:first-child{border-top:0;padding-top:6px}
+.fila{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.tit{font-weight:600;font-size:15px}
+.meta{font-size:12px;color:var(--suave);margin-top:2px}
+.precio{font-weight:700;font-size:16px;white-space:nowrap}
+.etiq{display:inline-block;font-size:10px;letter-spacing:.07em;text-transform:uppercase;
+  padding:2px 7px;border-radius:999px;background:var(--azul-claro);color:var(--azul);
+  font-weight:600;vertical-align:1px}
+.etiq.ahora{background:#e2f3ea;color:var(--verde)}
+.etiq.noche{background:#ece7f7;color:#4a3a86}
+.tel{display:inline-block;margin-top:6px;background:var(--azul);color:#fff;
+  border-radius:9px;padding:6px 12px;font-size:13px;font-weight:600}
+.tel:hover{text-decoration:none;background:#0f3260}
+.tiempo{display:flex;gap:10px;margin-top:10px}
+.tiempo div{flex:1;border:1px solid var(--linea);border-radius:12px;padding:10px}
+.tiempo .dia{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--suave)}
+.tiempo .grande{font-size:23px;font-weight:700;margin:2px 0}
+.tiempo .icono{font-size:20px}
+.fuentes{font-size:12px;color:var(--suave);margin-top:22px;line-height:1.6}
+.fuentes h2{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--tinta);margin:0 0 6px}
+.aviso-box{background:#fdf6e7;border:1px solid #efe0bd;border-radius:10px;padding:10px 12px;margin-top:10px}
+.aviso-box strong{display:block;font-size:14px}
+footer{text-align:center;font-size:11.5px;color:var(--suave);margin-top:26px;line-height:1.6}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="wrap">
+    <div class="kicker">Talavera de la Reina</div>
+    <h1>Talavera hoy</h1>
+    <div class="fecha">Jueves, 31 de diciembre de 2026</div>
+    <div class="sello"><span class="punto"></span>Actualizado a las 11:17</div>
+  </div>
+</header>
+<main class="wrap">
+<dl class="resumen"><div><dt>Guardia ahora</dt><dd>C/ Trinidad, 20<span class="peq">JUAN CARLOS MAYO HIERRO</span></dd></div><div><dt>Ahora</dt><dd>8° 🌤️<span class="peq">Poco nuboso</span></dd></div><div><dt>Gasolina 95</dt><dd>1,359 €<span class="peq">Ballenoil</span></dd></div></dl><section class="tarjeta"><h2>Farmacias de guardia</h2><p class="fuente">Colegio de Farmacéuticos de Castilla-La Mancha · 31 dic</p><ul class="lista"><li><div class="nombre">JUAN CARLOS MAYO HIERRO</div><div class="meta">C/ Trinidad, 20</div><div class="etiquetas"><span class="etiq ahora">Abierta ahora</span><span class="etiq">Día · 09:00–21:00</span></div><a class="tel" href="tel:925805553">Llamar 925805553</a></li><li><div class="nombre">MARIA PAZ FERNANDEZ-LAHERA MARTINEZ</div><div class="meta">Avda. Del Principe, 41</div><div class="etiquetas"><span class="etiq ahora">Abierta ahora</span><span class="etiq">Día · 09:00–21:00</span></div><a class="tel" href="tel:925807508">Llamar 925807508</a></li><li><div class="nombre">ENRIQUE MARTIN AMAGO (FARMACIA CAPITAN)</div><div class="meta">C/ Prado, 9</div><div class="etiquetas"><span class="etiq noche">Noche · 21:00–09:00</span></div><a class="tel" href="tel:925801442">Llamar 925801442</a></li></ul><p class="nota">Turnos tal como los publica el Colegio. La guardia de noche empieza a las 21:00 y termina a las 09:00 del día siguiente.</p></section><section class="tarjeta"><h2>El tiempo</h2><p class="fuente">Open-Meteo · 11:18</p><div class="tiempo"><div><div class="dia">Hoy</div><div class="grande">12° <span class="min">/ 5°</span></div><div><span class="icono">☁️</span> Cubierto</div><div class="meta">Lluvia 0%</div></div><div><div class="dia">Mañana</div><div class="grande">11° <span class="min">/ 1°</span></div><div><span class="icono">☁️</span> Cubierto</div><div class="meta">Lluvia 0%</div></div></div><p class="nota">Ahora mismo: 8°, poco nuboso y viento de 7 km/h.</p></section><section class="tarjeta"><h2>Gasolina más barata</h2><p class="fuente">MITECO · informe del 31/12 a las 11:00</p><p class="subtitulo">Gasolina 95</p><ul class="lista"><li><div class="fila"><div><div class="tit">Ballenoil</div><div class="meta">Polígono Sector 7 Parcela 2, s/n · a 6,8 km · Cazalegas</div><div class="meta fino">declarado 30/12/2026 10:44</div></div><div class="precio">1,359 €</div></div></li><li><div class="fila"><div><div class="tit">Ballenoil</div><div class="meta">Carretera Soto De Cazalegas Sector 9-B, Antigua N-V -… · a 7,4 km · Cazalegas</div><div class="meta fino">declarado 30/12/2026 10:44</div></div><div class="precio">1,359 €</div></div></li><li><div class="fila"><div><div class="tit">Ballenoil</div><div class="meta">Carretera N-V km 114 Parque Comercial El Golf km. 114 · a 2,9 km</div><div class="meta fino">declarado 30/12/2026 10:44</div></div><div class="precio">1,359 €</div></div></li></ul><p class="subtitulo">Diésel (gasóleo A)</p><ul class="lista"><li><div class="fila"><div><div class="tit">Gamba Oil</div><div class="meta">Calle Rosa De Luxemburgo, 18 · a 1,7 km</div><div class="meta fino">declarado 30/12/2026 09:31</div></div><div class="precio">1,559 €</div></div></li><li><div class="fila"><div><div class="tit">Scb Talavera</div><div class="meta">Avenida Portugal, 53 · a 1,5 km</div><div class="meta fino">declarado 28/12/2026 12:53</div></div><div class="precio">1,563 €</div></div></li><li><div class="fila"><div><div class="tit">Ballenoil</div><div class="meta">Polígono Sector 7 Parcela 2, s/n · a 6,8 km · Cazalegas</div><div class="meta fino">declarado 30/12/2026 10:44</div></div><div class="precio">1,569 €</div></div></li></ul><p class="nota">Las tres más baratas en un radio de 15 km desde el centro de Talavera, entre 31 estaciones. El precio lo declara cada estación al Ministerio: la hora de cada línea es la de su última declaración, que puede ser de ayer.</p></section><section class="tarjeta"><h2>Qué pasa hoy</h2><p class="fuente">Lo último del Ayuntamiento y de La Tribuna</p><p class="subtitulo aviso">Avisos del Ayuntamiento</p><div class="aviso-box"><strong>El Ayuntamiento pide la colaboración ciudadana para mantener limpia Talavera durante Nochevieja y Año Nuevo</strong><div class="meta">30 dic · <a href="https://talavera.es/noticias/el-ayuntamiento-pide-la-colaboracion-ciudadana-para-mantener-limpia-talavera-durante-nochevieja-y-ano-nuevo/">Ayuntamiento</a></div></div><ul class="lista"><li><a href="https://talavera.es/noticias/la-muralla-de-el-charcon-abrira-sus-puertas-al-publico-todos-los-fines-de-semana-para-acercar-el-patrimonio-historico-de-talavera-a-vecinos-y-visitantes/"><span class="tit">La muralla de El Charcón abrirá sus puertas al público todos los fines de semana para acercar el patrimonio histórico de Talavera a vecinos y visitantes</span></a><div class="meta">Ayuntamiento · 30 dic</div></li><li><a href="https://talavera.es/noticias/talavera-rinde-homenaje-a-los-150-anos-del-ferrocarril-con-un-mural-ceramico/"><span class="tit">Talavera rinde homenaje a los 150 años del ferrocarril con un mural cerámico</span></a><div class="meta">Ayuntamiento · 29 dic</div></li><li><a href="https://talavera.es/noticias/exito-de-participacion-en-la-ruta-tematica-tradiciones-de-navidad/"><span class="tit">Éxito de participación en la ruta temática ‘Tradiciones de Navidad’</span></a><div class="meta">Ayuntamiento · 28 dic</div></li><li><a href="https://www.latribunadetalavera.es/noticia/z6581dce5-72b2-424b-a239e546c91a6f5e/202612/el-tajo-cierra-el-ano-con-un-descenso-de-caudal-sobre-2025"><span class="tit">El Tajo cierra el año con un descenso de caudal sobre 2025</span></a><div class="meta">La Tribuna de Talavera</div></li><li><a href="https://www.latribunadetalavera.es/noticia/zbbdfe449-d648-42dc-85b8a6a43569d825/202612/el-torneo-solidario-de-futbol-sala-vuelve-el-sabado-al-1-mayo"><span class="tit">El Torneo Solidario de Fútbol Sala vuelve el sábado al 1ºMayo</span></a><div class="meta">La Tribuna de Talavera</div></li><li><a href="https://www.latribunadetalavera.es/noticia/z509b64c0-b723-4d5a-8203862a797e4a3f/202612/los-primeros-pedidos-de-reyes-llegan-al-hospital-de-talavera"><span class="tit">Los primeros pedidos de Reyes llegan al Hospital de Talavera</span></a><div class="meta">La Tribuna de Talavera</div></li><li><a href="https://www.latribunadetalavera.es/noticia/z5c3ef599-5be6-4c1d-b85855d50fdfcb98/202612/el-actor-carlos-robles-fallece-en-accidente-laboral"><span class="tit">El actor Carlos Robles fallece en accidente laboral</span></a><div class="meta">La Tribuna de Talavera</div></li></ul></section><section class="tarjeta"><h2>Agenda</h2><p class="fuente">Agenda municipal · esta semana</p><ul class="lista"><li><div class="tit">XLIV SAN SILVESTRE TALAVERA 2026</div><div class="meta">Hoy · 16:30</div></li><li><div class="tit">XIV LIGA de TENIS Municipal CATEGORIA ORO 2026-2027</div><div class="meta">Del 2 al 3 de enero</div><div class="meta">Desde 31 Octubre/2026 a Mayo/2027 Sábados mañana &quot;Pistas Prado&quot; 13:30 y/o 11:30 a 9:30 Sábados tardes &quot;…</div></li></ul><p class="nota">Eventos publicados por el Ayuntamiento en talavera.es/agenda. La agenda municipal no recoge todos los actos de la ciudad.</p></section>
+
+<div class="fuentes">
+  <h2>De dónde sale cada dato</h2>
+  <p><a href="https://talavera.es/noticias/">Noticias y avisos del Ayuntamiento</a> ·
+  <a href="https://www.latribunadetalavera.es/seccion/-/Talavera">La Tribuna de Talavera</a> ·
+  <a href="https://farmaciasdeguardia.cofcam.es/">Colegio de Farmacéuticos de Castilla-La Mancha</a> ·
+  <a href="https://geoportalgasolineras.es/">Geoportal de carburantes del MITECO</a> ·
+  <a href="https://talavera.es/agenda/">Agenda municipal</a> ·
+  <a href="https://open-meteo.com/">Open-Meteo</a>.</p>
+  <p>Los precios de carburante los declara cada estación al Ministerio y se actualizan cada hora;
+  el resto se refresca cada mañana. Cada tarjeta lleva su hora.</p>
+</div>
+<footer>
+  Web independiente, no oficial. Datos públicos citados arriba, sin inventar.<br>
+  Hecha por <a href="https://github.com/javiergonzalezmartinez">Javier González Martínez</a> ·
+  <a href="https://github.com/javiergonzalezmartinez/talavera-hoy">código</a>
+</footer>
+</main>
+</body>
+</html>

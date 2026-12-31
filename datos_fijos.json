@@ -1,0 +1,29 @@
+{
+ "festivos": [
+  {"fecha": "2027-01-01", "nombre": "Año Nuevo"},
+  {"fecha": "2027-01-06", "nombre": "Reyes"},
+  {"fecha": "2027-03-25", "nombre": "Jueves Santo"},
+  {"fecha": "2027-03-26", "nombre": "Viernes Santo"},
+  {"fecha": "2027-05-01", "nombre": "Día del Trabajo"},
+  {"fecha": "2027-05-15", "nombre": "San Isidro", "local": true},
+  {"fecha": "2027-05-27", "nombre": "Corpus Christi"},
+  {"fecha": "2027-05-31", "nombre": "Día de Castilla-La Mancha"},
+  {"fecha": "2027-09-08", "nombre": "Virgen del Prado", "local": true},
+  {"fecha": "2027-10-12", "nombre": "Fiesta Nacional"},
+  {"fecha": "2027-11-01", "nombre": "Todos los Santos"},
+  {"fecha": "2027-12-06", "nombre": "Día de la Constitución"},
+  {"fecha": "2027-12-08", "nombre": "Inmaculada"},
+  {"fecha": "2027-12-25", "nombre": "Navidad"}
+ ],
+ "telefonos": [
+  {"nombre": "Emergencias y bomberos", "numero": "112"},
+  {"nombre": "Policía Local", "numero": "092", "otro": "925721627"},
+  {"nombre": "Policía Nacional", "numero": "091", "otro": "925721722"},
+  {"nombre": "Guardia Civil", "numero": "925720060"},
+  {"nombre": "Hospital Nuestra Señora del Prado", "numero": "925803600"},
+  {"nombre": "Protección Civil", "numero": "925820004"},
+  {"nombre": "Ayuntamiento", "numero": "925720100"},
+  {"nombre": "Radio Taxi", "numero": "925721472"},
+  {"nombre": "Estación de autobuses", "numero": "925800400"}
+ ]
+}

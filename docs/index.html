@@ -4,110 +4,487 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Talavera hoy · 31 dic</title>
-<meta name="description" content="Lo que hace falta saber hoy en Talavera de la Reina: farmacias de guardia, gasolina más barata, tiempo, agenda y titulares. Actualizado cada mañana.">
-<meta name="theme-color" content="#17427a">
+<meta name="description" content="Farmacias de guardia, gasolina más barata, tiempo, agenda y titulares de Talavera de la Reina, actualizado cada mañana.">
+<meta name="theme-color" content="#163a86" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1a33" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://javiergonzalezmartinez.github.io/talavera-hoy/">
 <meta property="og:title" content="Talavera hoy">
-<meta property="og:description" content="Farmacias de guardia, gasolina, tiempo, agenda y titulares de Talavera de la Reina, cada mañana.">
+<meta property="og:description" content="Farmacias de guardia, gasolina más barata, tiempo, agenda y titulares de Talavera de la Reina, actualizado cada mañana.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%2317427a'/><text x='50' y='70' font-size='58' text-anchor='middle' fill='white' font-family='Georgia'>T</text></svg>">
+<meta property="og:url" content="https://javiergonzalezmartinez.github.io/talavera-hoy/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://javiergonzalezmartinez.github.io/talavera-hoy/portada.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fuentes/alegreya-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Alegreya;font-weight:800;font-display:swap;src:url(fuentes/alegreya-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Alegreya;font-weight:500;font-display:swap;src:url(fuentes/alegreya-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(fuentes/alegreya-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(fuentes/alegreya-sans-latin-700-normal.woff2) format("woff2")}
+/* Los colores de la loza de Talavera: esmalte blanco, azul cobalto, ocre y verde */
 :root{
-  --tinta:#1a1a1f; --suave:#5d5d67; --papel:#f3f1ec; --blanco:#fff;
-  --azul:#17427a; --azul-claro:#e8eef7; --ocre:#a85f12; --linea:#e2ddd3;
-  --verde:#1c6b46;
+  color-scheme:light dark;
+  --fondo:#eef1f6; --esmalte:#fff; --tinta:#17213b; --suave:#54607a; --linea:#d8deea;
+  --cobalto:#163a86; --enlace:#1c479f; --lavado:#e6ecf8;
+  --ocre:#c4720c; --ocre-lavado:#fdf1dc; --ocre-tinta:#7a4504;
+  --verde:#1f6b45; --verde-lavado:#dff1e6;
+  --serie:#2a5cc4;
 }
+@media (prefers-color-scheme:dark){:root{
+  --fondo:#0d1425; --esmalte:#151f36; --tinta:#e9edf7; --suave:#a3afc8; --linea:#2a3654;
+  --cobalto:#0f2558; --enlace:#9dbcff; --lavado:#20305a;
+  --ocre:#e39a3a; --ocre-lavado:#33260f; --ocre-tinta:#f5cd90;
+  --verde:#8fd8ae; --verde-lavado:#17382a;
+  --serie:#5b8cf0;
+}}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--papel);color:var(--tinta);
-  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  font-variant-numeric:tabular-nums}
-a{color:var(--azul);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:520px;margin:0 auto;padding:0 14px 40px}
-header.topo{background:var(--azul);color:#fff;padding:18px 0 16px}
-header.topo .wrap{padding-bottom:0}
-.kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
-h1{font-family:Georgia,"Times New Roman",serif;font-size:31px;line-height:1.05;
-  margin:6px 0 6px;letter-spacing:-.5px}
-.fecha{font-size:14px;opacity:.9}
-.sello{display:inline-flex;align-items:center;gap:6px;margin-top:12px;
-  background:rgba(255,255,255,.14);border-radius:999px;padding:5px 11px;font-size:12px}
-.punto{width:7px;height:7px;border-radius:50%;background:#7ee2a8;display:inline-block}
-.resumen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 6px}
-.resumen div{background:var(--blanco);border:1px solid var(--linea);border-radius:12px;
-  padding:9px 10px}
-.resumen dt{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 3px}
-.resumen dd{margin:0;font-size:14px;font-weight:650;line-height:1.25}
-.resumen .peq{font-weight:400;font-size:12px;color:var(--suave);display:block;margin-top:2px}
-section.tarjeta{background:var(--blanco);border:1px solid var(--linea);border-radius:14px;
-  padding:15px 15px 13px;margin-top:14px}
-section.tarjeta > h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;
-  margin:0;letter-spacing:-.2px}
-.fuente{font-size:11.5px;color:var(--suave);margin:2px 0 0}
-.nombre{font-size:14px;font-weight:650;line-height:1.3}
-.etiquetas{margin-top:7px;display:flex;gap:6px;flex-wrap:wrap}
-.subtitulo{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--suave);
-  margin:14px 0 0;font-weight:600}
-.subtitulo.aviso{color:var(--ocre)}
-.meta.fino{font-size:11px;opacity:.85}
-.min{font-weight:400;color:var(--suave);font-size:15px}
-.nota{font-size:12.5px;color:var(--suave);margin:8px 0 0}
-.vacio{font-size:14px;color:var(--suave);margin:10px 0 2px}
-ul.lista{list-style:none;margin:10px 0 0;padding:0}
-ul.lista li{padding:10px 0;border-top:1px solid var(--linea)}
-ul.lista li:first-child{border-top:0;padding-top:6px}
-.fila{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-.tit{font-weight:600;font-size:15px}
-.meta{font-size:12px;color:var(--suave);margin-top:2px}
-.precio{font-weight:700;font-size:16px;white-space:nowrap}
-.etiq{display:inline-block;font-size:10px;letter-spacing:.07em;text-transform:uppercase;
-  padding:2px 7px;border-radius:999px;background:var(--azul-claro);color:var(--azul);
-  font-weight:600;vertical-align:1px}
-.etiq.ahora{background:#e2f3ea;color:var(--verde)}
-.etiq.noche{background:#ece7f7;color:#4a3a86}
-.tel{display:inline-block;margin-top:6px;background:var(--azul);color:#fff;
-  border-radius:9px;padding:6px 12px;font-size:13px;font-weight:600}
-.tel:hover{text-decoration:none;background:#0f3260}
-.tiempo{display:flex;gap:10px;margin-top:10px}
-.tiempo div{flex:1;border:1px solid var(--linea);border-radius:12px;padding:10px}
-.tiempo .dia{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--suave)}
-.tiempo .grande{font-size:23px;font-weight:700;margin:2px 0}
-.tiempo .icono{font-size:20px}
-.fuentes{font-size:12px;color:var(--suave);margin-top:22px;line-height:1.6}
-.fuentes h2{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--tinta);margin:0 0 6px}
-.aviso-box{background:#fdf6e7;border:1px solid #efe0bd;border-radius:10px;padding:10px 12px;margin-top:10px}
-.aviso-box strong{display:block;font-size:14px}
-footer{text-align:center;font-size:11.5px;color:var(--suave);margin-top:26px;line-height:1.6}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--fondo);color:var(--tinta);
+  font:400 18px/1.4 "Alegreya Sans",system-ui,sans-serif;font-variant-numeric:lining-nums tabular-nums}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2{font-family:Alegreya,Georgia,serif;font-weight:800;text-wrap:balance}
+h3{font-size:1em;font-weight:700}
+a{color:var(--enlace);text-underline-offset:.15em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--ocre);outline-offset:2px;border-radius:3px}
+.ancho{max-width:1120px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
+
+.cabecera{background:var(--cobalto);color:#fff}
+.cabecera .ancho{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;
+  padding-top:22px;padding-bottom:18px}
+h1{font-size:clamp(44px,9vw,76px);line-height:.9;letter-spacing:-.02em}
+.fecha{font-size:20px;margin-top:10px}
+.sello{display:flex;align-items:center;gap:14px;font-size:16px;color:#d5dff6}
+.sello button{font:700 16px "Alegreya Sans",system-ui,sans-serif;color:#163a86;background:#fff;border:0;
+  border-radius:4px;padding:9px 14px;cursor:pointer}
+/* Cenefa: un azulejo de 48 px que se repite */
+.azulejos{height:24px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 24'%3E%3Cpath fill='%23fbfcff' d='M0 0h48v24H0z'/%3E%3Cpath fill='%23163a86' d='M0 0h48v2H0zM0 22h48v2H0z'/%3E%3Cg fill='none' stroke='%23163a86' stroke-width='1.6'%3E%3Cpath d='M0 12C6 4 10 4 14 12c4 8 6 8 10 0 4-8 6-8 10 0 4 8 8 8 14 0'/%3E%3C/g%3E%3Cg fill='%232a5cc4'%3E%3Cpath d='M24 12c-3-1-5-4-4-7 3 0 5 3 4 7ZM24 12c3 1 5 4 4 7-3 0-5-3-4-7Z'/%3E%3Cpath d='M0 12c3-1 5-4 4-7C1 5 0 8 0 12ZM48 12c-3 1-5 4-4 7 3 0 4-3 4-7Z'/%3E%3C/g%3E%3Ccircle cx='10' cy='16.5' r='2.2' fill='%23d98a1f'/%3E%3Ccircle cx='38' cy='7.5' r='2.2' fill='%23d98a1f'/%3E%3Ccircle cx='17' cy='7' r='1.5' fill='%23347a52'/%3E%3Ccircle cx='31' cy='17' r='1.5' fill='%23347a52'/%3E%3C/svg%3E") repeat-x center/48px 24px}
+
+main{padding-bottom:36px!important}
+.frase{font:500 clamp(23px,3.4vw,31px)/1.22 Alegreya,Georgia,serif;margin:24px 0 18px;max-width:34em;text-wrap:pretty}
+.ojo{background:var(--ocre-lavado);color:var(--ocre-tinta);border-radius:4px;padding:10px 13px;margin:14px 0}
+.ojo a{color:inherit}
+.cifras{display:grid;grid-template-columns:repeat(3,1fr);background:var(--esmalte);border-radius:6px;margin-top:18px}
+.cifras a{display:flex;flex-direction:column;gap:1px;padding:14px 18px;color:inherit;text-decoration:none;min-width:0}
+.cifras a+a{border-left:1px solid var(--linea)}
+.cifras strong{font-size:27px;line-height:1.12}
+.cifras .k,.cifras .s{font-size:16px;color:var(--suave);line-height:1.25}
+.cifras a:hover strong{color:var(--enlace)}
+nav{display:flex;gap:6px 20px;flex-wrap:wrap;margin:16px 2px}
+nav a{padding:4px 0}
+
+.columnas{display:grid;gap:18px}
+.columnas>div{display:contents}
+#farmacias{order:1}#tiempo{order:2}#gasolina{order:3}#noticias{order:4}#agenda{order:5}#festivos{order:6}
+.panel{background:var(--esmalte);border-radius:6px;padding:20px 18px;min-width:0;scroll-margin-top:12px}
+.panel h2{font-size:29px;line-height:1.05}
+.fuente,.meta,.nota{color:var(--suave);font-size:16px;line-height:1.35}
+.nota{margin-top:12px}
+.vacio{margin-top:14px}
+.meta{display:block}
+.sub{margin-top:18px}
+.lista>li{padding:14px 0;border-top:1px solid var(--linea)}
+.lista>li:first-child{border-top:0}
+.lista>li:last-child{padding-bottom:0}
+
+.farmacia{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 20px}
+.farmacia>div{flex:1 1 230px;min-width:0}
+.farmacia h3{font-size:22px;line-height:1.15}
+.turno{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:5px}
+.turno .ic{width:20px;height:20px}
+.estado{font-weight:700;color:var(--suave)}
+.abierta .estado{background:var(--verde-lavado);color:var(--verde);border-radius:4px;padding:1px 9px}
+.pasada{opacity:.6}
+.botones{display:flex;flex-wrap:wrap;gap:8px}
+.boton{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:4px;font-weight:700;
+  text-decoration:none;border:1.5px solid var(--linea);white-space:nowrap}
+.boton small{font-size:16px;font-weight:400}
+.boton.lleno{background:#1c479f;border-color:#1c479f;color:#fff}
+.boton:hover{border-color:var(--enlace)}
+
+.ic{width:28px;height:28px;flex:none;fill:none;stroke:var(--suave);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+symbol .s{stroke:var(--ocre)}
+symbol .g{stroke:var(--serie)}
+symbol .tapa{fill:var(--esmalte)}
+.dias{margin-top:16px}
+.dias li{display:grid;grid-template-columns:4.6em 28px minmax(0,1fr) 3.4em;align-items:center;gap:2px 10px;padding:8px 0;border-top:1px solid var(--linea)}
+.dias .dia{font-weight:700}
+.dias .cielo{line-height:1.15}
+.llu{display:flex;align-items:center;justify-content:flex-end;gap:2px;color:var(--suave);font-size:16px}
+.llu .ic{width:16px;height:16px}
+.rango{grid-column:3/5;display:flex;align-items:center;gap:8px}
+.rango b{width:2.1em;text-align:right}
+.rango .min{font-weight:400;color:var(--suave)}
+.rango i{flex:1;height:6px;border-radius:3px;background:var(--lavado);position:relative}
+.rango u{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--serie);min-width:6px}
+.grafica{position:relative;margin-top:6px;touch-action:pan-y}
+.grafica svg{display:block;width:100%;overflow:visible}
+.grafica text{font:400 14px "Alegreya Sans",system-ui,sans-serif;fill:var(--suave)}
+.grafica .fuerte{fill:var(--tinta);font-weight:700;font-size:16px}
+.globo{position:absolute;top:0;transform:translateX(-50%);background:var(--tinta);color:var(--esmalte);
+  border-radius:4px;padding:3px 9px;font-size:16px;white-space:nowrap;pointer-events:none}
+summary{cursor:pointer;color:var(--enlace);padding:10px 0;width:max-content}
+.tabla{max-height:300px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{position:sticky;top:0;background:var(--esmalte);text-align:left}
+th,td{padding:5px 8px 5px 0;border-bottom:1px solid var(--linea)}
+th:nth-child(n+3),td:nth-child(n+3){text-align:right}
+
+.selector{display:flex;background:var(--lavado);border-radius:5px;padding:3px;margin-top:14px}
+.selector button{flex:1;min-height:42px;font:inherit;color:inherit;background:none;border:0;border-radius:4px;cursor:pointer}
+.selector [aria-pressed=true]{background:var(--esmalte);font-weight:700}
+.con-selector .carburante>.sub:first-child{display:none}
+.precios{margin-top:6px}
+.precios li+li{border-top:1px solid var(--linea)}
+.precios a{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 0;color:inherit;text-decoration:none}
+.precios a:hover b{text-decoration:underline}
+.precio{font-weight:700;font-size:23px;white-space:nowrap}
+.precio small{font-weight:400;font-size:16px;color:var(--suave)}
+.precios li:first-child .precio{font-size:31px}
+.deposito{background:var(--lavado);border-radius:5px;padding:12px 14px;margin-top:8px}
+.deposito input{display:block;width:100%;height:30px;margin-top:6px;accent-color:var(--serie)}
+
+.avisos{background:var(--ocre-lavado);border-radius:5px;padding:12px 14px;margin-top:14px}
+.avisos h3{color:var(--ocre-tinta)}
+.avisos li{margin-top:4px}
+.avisos a{color:inherit;font-weight:700}
+.avisos .meta{color:var(--ocre-tinta)}
+.titulares a{font-size:20px;line-height:1.22;font-weight:700;text-decoration:none;color:var(--tinta);display:block;text-wrap:pretty}
+.titulares a:hover{color:var(--enlace);text-decoration:underline}
+.agenda li{display:flex;gap:14px}
+.agenda time{flex:none;width:52px;height:56px;border:1.5px solid var(--serie);border-radius:4px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;font-size:16px;line-height:1.05}
+.agenda time b{font-size:25px;line-height:1}
+.agenda h3{line-height:1.2;overflow-wrap:anywhere}
+.festivos li{display:grid;grid-template-columns:1fr auto;padding:10px 0}
+.festivos .meta{grid-column:1}
+.festivos .falta{grid-column:2;grid-row:1/3;align-self:center}
+.telefonos{margin-top:32px}
+.telefonos h2{font-size:29px}
+.telefonos ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 28px;margin-top:8px}
+.telefonos a{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--linea);color:inherit;text-decoration:none}
+.telefonos b{color:var(--enlace);white-space:nowrap}
+footer{padding-top:22px!important;padding-bottom:34px!important;color:var(--suave);font-size:16px}
+footer p{max-width:60em}
+footer p+p{margin-top:8px}
+
+@media (max-width:560px){
+  .cifras{grid-template-columns:1fr 1fr}
+  .cifras a:first-child{grid-column:1/3;border-bottom:1px solid var(--linea)}
+  .cifras a:nth-child(2){border-left:0}
+  .cifras a{padding:11px 14px}
+  .botones{width:100%}
+  .boton{flex:1;justify-content:center}
+}
+@media (min-width:860px){
+  .columnas{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:start}
+  .columnas>div{display:grid;gap:18px;min-width:0}
+  .panel{padding:24px 26px}
+  .azulejos{height:32px;background-size:64px 32px}
+  .dias li{grid-template-columns:4.9em 28px minmax(0,1fr) 3em 150px}
+  .rango{min-width:0;gap:6px}
+  .rango{grid-column:auto}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav,.azulejos,.botones,.deposito input,#compartir,details{display:none!important}body{background:#fff}}
 </style>
 </head>
 <body>
-<header class="topo">
-  <div class="wrap">
-    <div class="kicker">Talavera de la Reina</div>
-    <h1>Talavera hoy</h1>
-    <div class="fecha">Jueves, 31 de diciembre de 2026</div>
-    <div class="sello"><span class="punto"></span>Actualizado a las 11:24</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-sol" viewBox="0 0 24 24"><g class="s"><circle cx="12" cy="12" r="4.3"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></g></symbol><symbol id="i-luna" viewBox="0 0 24 24"><path class="s" d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7Z"/></symbol><symbol id="i-claros" viewBox="0 0 24 24"><g class="s"><circle cx="16" cy="8" r="3.2"/><path d="M16 1.8v1.6M22.2 8h-1.6M20.4 3.6l-1.1 1.1M11.6 3.6l1.1 1.1"/></g><path class="tapa" d="M6.5 20h9a3.6 3.6 0 0 0 .5-7.15A5.3 5.3 0 0 0 6 12.6 3.75 3.75 0 0 0 6.5 20Z"/></symbol><symbol id="i-nube" viewBox="0 0 24 24"><path d="M7 18h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.6 4.25 4.25 0 0 0 7 18Z"/></symbol><symbol id="i-niebla" viewBox="0 0 24 24"><path d="M4 8h13M7 12h13M4 16h12"/></symbol><symbol id="i-lluvia" viewBox="0 0 24 24"><path d="M7 14.5h10.5a3.7 3.7 0 0 0 .5-7.36A5.7 5.7 0 0 0 7 6.8a3.9 3.9 0 0 0 0 7.7Z"/><path class="g" d="m8.5 17.5-1 3M12.7 17.5l-1 3M16.9 17.5l-1 3"/></symbol><symbol id="i-nieve" viewBox="0 0 24 24"><path d="M7 14.5h10.5a3.7 3.7 0 0 0 .5-7.36A5.7 5.7 0 0 0 7 6.8a3.9 3.9 0 0 0 0 7.7Z"/><path class="g" d="M8 18.2v.1M12 18.2v.1M16 18.2v.1M10 21.2v.1M14 21.2v.1"/></symbol><symbol id="i-tormenta" viewBox="0 0 24 24"><path d="M7 14.5h10.5a3.7 3.7 0 0 0 .5-7.36A5.7 5.7 0 0 0 7 6.8a3.9 3.9 0 0 0 0 7.7Z"/><path class="s" d="m13 15.5-2.6 3.6h3L11 22.5"/></symbol><symbol id="i-gota" viewBox="0 0 24 24"><path class="g" d="M12 3.5s6 6.4 6 10.6a6 6 0 0 1-12 0C6 9.9 12 3.5 12 3.5Z"/></symbol></defs></svg>
+<header class="cabecera">
+  <div class="ancho">
+    <div>
+      <h1>Talavera hoy</h1>
+      <p class="fecha">Jueves, 31 de diciembre de 2026</p>
+    </div>
+    <p class="sello">Actualizado a las 11:24<button type="button" id="compartir" hidden>Compartir</button></p>
   </div>
 </header>
-<main class="wrap">
-<dl class="resumen"><div><dt>Guardia ahora</dt><dd>C/ Trinidad, 20<span class="peq">JUAN CARLOS MAYO HIERRO</span></dd></div><div><dt>Ahora</dt><dd>8° 🌤️<span class="peq">Poco nuboso</span></dd></div><div><dt>Gasolina 95</dt><dd>1,359 €<span class="peq">Ballenoil</span></dd></div></dl><section class="tarjeta"><h2>Farmacias de guardia</h2><p class="fuente">Colegio de Farmacéuticos de Castilla-La Mancha · 31 dic</p><ul class="lista"><li><div class="nombre">JUAN CARLOS MAYO HIERRO</div><div class="meta">C/ Trinidad, 20</div><div class="etiquetas"><span class="etiq ahora">Abierta ahora</span><span class="etiq">Día · 09:00–21:00</span></div><a class="tel" href="tel:925805553">Llamar 925805553</a></li><li><div class="nombre">MARIA PAZ FERNANDEZ-LAHERA MARTINEZ</div><div class="meta">Avda. Del Principe, 41</div><div class="etiquetas"><span class="etiq ahora">Abierta ahora</span><span class="etiq">Día · 09:00–21:00</span></div><a class="tel" href="tel:925807508">Llamar 925807508</a></li><li><div class="nombre">ENRIQUE MARTIN AMAGO (FARMACIA CAPITAN)</div><div class="meta">C/ Prado, 9</div><div class="etiquetas"><span class="etiq noche">Noche · 21:00–09:00</span></div><a class="tel" href="tel:925801442">Llamar 925801442</a></li></ul><p class="nota">Turnos tal como los publica el Colegio. La guardia de noche empieza a las 21:00 y termina a las 09:00 del día siguiente.</p></section><section class="tarjeta"><h2>El tiempo</h2><p class="fuente">Open-Meteo · 11:24</p><div class="tiempo"><div><div class="dia">Hoy</div><div class="grande">12° <span class="min">/ 5°</span></div><div><span class="icono">☁️</span> Cubierto</div><div class="meta">Lluvia 0%</div></div><div><div class="dia">Mañana</div><div class="grande">11° <span class="min">/ 1°</span></div><div><span class="icono">☁️</span> Cubierto</div><div class="meta">Lluvia 0%</div></div></div><p class="nota">Ahora mismo: 8°, poco nuboso y viento de 7 km/h.</p></section><section class="tarjeta"><h2>Gasolina más barata</h2><p class="fuente">MITECO · informe del 31/12 a las 11:00</p><p class="subtitulo">Gasolina 95</p><ul class="lista"><li><div class="fila"><div><div class="tit">Ballenoil</div><div class="meta">Polígono Sector 7 Parcela 2, s/n · a 6,8 km · Cazalegas</div><div class="meta fino">declarado 30/12/2026 10:44</div></div><div class="precio">1,359 €</div></div></li><li><div class="fila"><div><div class="tit">Ballenoil</div><div class="meta">Carretera Soto De Cazalegas Sector 9-B, Antigua N-V -… · a 7,4 km · Cazalegas</div><div class="meta fino">declarado 30/12/2026 10:44</div></div><div class="precio">1,359 €</div></div></li><li><div class="fila"><div><div class="tit">Ballenoil</div><div class="meta">Carretera N-V km 114 Parque Comercial El Golf km. 114 · a 2,9 km</div><div class="meta fino">declarado 30/12/2026 10:44</div></div><div class="precio">1,359 €</div></div></li></ul><p class="subtitulo">Diésel (gasóleo A)</p><ul class="lista"><li><div class="fila"><div><div class="tit">Gamba Oil</div><div class="meta">Calle Rosa De Luxemburgo, 18 · a 1,7 km</div><div class="meta fino">declarado 30/12/2026 09:31</div></div><div class="precio">1,559 €</div></div></li><li><div class="fila"><div><div class="tit">Scb Talavera</div><div class="meta">Avenida Portugal, 53 · a 1,5 km</div><div class="meta fino">declarado 28/12/2026 12:53</div></div><div class="precio">1,563 €</div></div></li><li><div class="fila"><div><div class="tit">Ballenoil</div><div class="meta">Polígono Sector 7 Parcela 2, s/n · a 6,8 km · Cazalegas</div><div class="meta fino">declarado 30/12/2026 10:44</div></div><div class="precio">1,569 €</div></div></li></ul><p class="nota">Las tres más baratas en un radio de 15 km desde el centro de Talavera, entre 31 estaciones. El precio lo declara cada estación al Ministerio: la hora de cada línea es la de su última declaración, que puede ser de ayer.</p></section><section class="tarjeta"><h2>Qué pasa hoy</h2><p class="fuente">Lo último del Ayuntamiento y de La Tribuna</p><p class="subtitulo aviso">Avisos del Ayuntamiento</p><div class="aviso-box"><strong>El Ayuntamiento pide la colaboración ciudadana para mantener limpia Talavera durante Nochevieja y Año Nuevo</strong><div class="meta">30 dic · <a href="https://talavera.es/noticias/el-ayuntamiento-pide-la-colaboracion-ciudadana-para-mantener-limpia-talavera-durante-nochevieja-y-ano-nuevo/">Ayuntamiento</a></div></div><ul class="lista"><li><a href="https://talavera.es/noticias/la-muralla-de-el-charcon-abrira-sus-puertas-al-publico-todos-los-fines-de-semana-para-acercar-el-patrimonio-historico-de-talavera-a-vecinos-y-visitantes/"><span class="tit">La muralla de El Charcón abrirá sus puertas al público todos los fines de semana para acercar el patrimonio histórico de Talavera a vecinos y visitantes</span></a><div class="meta">Ayuntamiento · 30 dic</div></li><li><a href="https://talavera.es/noticias/talavera-rinde-homenaje-a-los-150-anos-del-ferrocarril-con-un-mural-ceramico/"><span class="tit">Talavera rinde homenaje a los 150 años del ferrocarril con un mural cerámico</span></a><div class="meta">Ayuntamiento · 29 dic</div></li><li><a href="https://talavera.es/noticias/exito-de-participacion-en-la-ruta-tematica-tradiciones-de-navidad/"><span class="tit">Éxito de participación en la ruta temática ‘Tradiciones de Navidad’</span></a><div class="meta">Ayuntamiento · 28 dic</div></li><li><a href="https://www.latribunadetalavera.es/noticia/z6581dce5-72b2-424b-a239e546c91a6f5e/202612/el-tajo-cierra-el-ano-con-un-descenso-de-caudal-sobre-2025"><span class="tit">El Tajo cierra el año con un descenso de caudal sobre 2025</span></a><div class="meta">La Tribuna de Talavera</div></li><li><a href="https://www.latribunadetalavera.es/noticia/zbbdfe449-d648-42dc-85b8a6a43569d825/202612/el-torneo-solidario-de-futbol-sala-vuelve-el-sabado-al-1-mayo"><span class="tit">El Torneo Solidario de Fútbol Sala vuelve el sábado al 1ºMayo</span></a><div class="meta">La Tribuna de Talavera</div></li><li><a href="https://www.latribunadetalavera.es/noticia/z509b64c0-b723-4d5a-8203862a797e4a3f/202612/los-primeros-pedidos-de-reyes-llegan-al-hospital-de-talavera"><span class="tit">Los primeros pedidos de Reyes llegan al Hospital de Talavera</span></a><div class="meta">La Tribuna de Talavera</div></li><li><a href="https://www.latribunadetalavera.es/noticia/z5c3ef599-5be6-4c1d-b85855d50fdfcb98/202612/el-actor-carlos-robles-fallece-en-accidente-laboral"><span class="tit">El actor Carlos Robles fallece en accidente laboral</span></a><div class="meta">La Tribuna de Talavera</div></li></ul></section><section class="tarjeta"><h2>Agenda</h2><p class="fuente">Agenda municipal · esta semana</p><ul class="lista"><li><div class="tit">XLIV SAN SILVESTRE TALAVERA 2026</div><div class="meta">Hoy · 16:30</div></li><li><div class="tit">XIV LIGA de TENIS Municipal CATEGORIA ORO 2026-2027</div><div class="meta">Del 2 al 3 de enero</div></li></ul><p class="nota">Eventos publicados por el Ayuntamiento en talavera.es/agenda. La agenda municipal no recoge todos los actos de la ciudad.</p></section>
+<div class="azulejos" aria-hidden="true"></div>
+<main class="ancho">
+<p id="caducado" class="ojo" hidden></p>
+<p class="frase">Día frío, entre 5° y 12°, sin lluvia a la vista. Mañana es festivo: Año Nuevo.</p>
+<div class="cifras"><a href="#farmacias" id=c-farmacia><span class="k">Farmacia de guardia</span><strong>3 turnos</strong><span class="s">mira abajo el horario</span></a><a href="#tiempo" id=c-tiempo><span class="k">Tiempo hoy</span><strong>12° / 5°</strong><span class="s">Cubierto</span></a><a href="#gasolina" id=c-gasolina><span class="k">Gasolina 95 desde</span><strong>1,359 €</strong><span class="s">Ballenoil, a 1,0 km</span></a></div>
+<nav aria-label="Secciones"><a href="#farmacias">Farmacias</a><a href="#tiempo">Tiempo</a><a href="#gasolina">Gasolina</a><a href="#noticias">Noticias</a><a href="#agenda">Agenda</a><a href="#telefonos">Teléfonos</a></nav>
 
-<div class="fuentes">
-  <h2>De dónde sale cada dato</h2>
-  <p><a href="https://talavera.es/noticias/">Noticias y avisos del Ayuntamiento</a> ·
-  <a href="https://www.latribunadetalavera.es/seccion/-/Talavera">La Tribuna de Talavera</a> ·
-  <a href="https://farmaciasdeguardia.cofcam.es/">Colegio de Farmacéuticos de Castilla-La Mancha</a> ·
-  <a href="https://geoportalgasolineras.es/">Geoportal de carburantes del MITECO</a> ·
-  <a href="https://talavera.es/agenda/">Agenda municipal</a> ·
-  <a href="https://open-meteo.com/">Open-Meteo</a>.</p>
-  <p>Los precios de carburante los declara cada estación al Ministerio y se actualizan cada hora;
-  el resto se refresca cada mañana. Cada tarjeta lleva su hora.</p>
+<div class="columnas">
+<div>
+<section id="farmacias" class="panel"><header><h2>Farmacias de guardia</h2><p class="fuente">Colegio de Farmacéuticos de Castilla-La Mancha · 31 dic</p></header><p id="sin-guardia" class="ojo" hidden>Estos turnos ya han terminado. Mira la guardia actual en <a href="https://farmaciasdeguardia.cofcam.es/">farmaciasdeguardia.cofcam.es</a>.</p><ul class="lista"><li class="farmacia" data-ini="2026-12-31T09:00:00+01:00" data-fin="2026-12-31T21:00:00+01:00" data-calle="C/ Trinidad, 20"><div><h3>C/ Trinidad, 20</h3><p class="meta">Juan Carlos Mayo Hierro</p><p class="turno"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sol"/></svg><span>Día, de 09:00 a 21:00</span><span class="estado" hidden></span></p></div><p class="botones"><a class="boton lleno" href="tel:925805553">Llamar<small>925 80 55 53</small></a><a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=Farmacia%2C%20C/%20Trinidad%2C%2020%2C%20Talavera%20de%20la%20Reina">Cómo ir</a></p></li><li class="farmacia" data-ini="2026-12-31T09:00:00+01:00" data-fin="2026-12-31T21:00:00+01:00" data-calle="Avda. del Príncipe, 41"><div><h3>Avda. del Príncipe, 41</h3><p class="meta">Maria Paz Fernandez-Lahera Martinez</p><p class="turno"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sol"/></svg><span>Día, de 09:00 a 21:00</span><span class="estado" hidden></span></p></div><p class="botones"><a class="boton lleno" href="tel:925807508">Llamar<small>925 80 75 08</small></a><a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=Farmacia%2C%20Avda.%20del%20Pr%C3%ADncipe%2C%2041%2C%20Talavera%20de%20la%20Reina">Cómo ir</a></p></li><li class="farmacia" data-ini="2026-12-31T21:00:00+01:00" data-fin="2027-01-01T09:00:00+01:00" data-calle="C/ Prado, 9"><div><h3>C/ Prado, 9</h3><p class="meta">Enrique Martin Amago (farmacia Capitan)</p><p class="turno"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-luna"/></svg><span>Noche, de 21:00 a 09:00</span><span class="estado" hidden></span></p></div><p class="botones"><a class="boton lleno" href="tel:925801442">Llamar<small>925 80 14 42</small></a><a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=Farmacia%2C%20C/%20Prado%2C%209%2C%20Talavera%20de%20la%20Reina">Cómo ir</a></p></li></ul></section>
+<section id="gasolina" class="panel"><header><h2>Gasolina más barata</h2><p class="fuente">Ministerio (MITECO) · informe del 31 dic, 11:00</p></header><div class="selector" hidden><button type="button" aria-pressed="false" data-ver="g95">Gasolina 95</button><button type="button" aria-pressed="false" data-ver="gasoleo">Diésel</button></div><div class="carburante" data-carburante="g95"><h3 class="sub">Gasolina 95</h3><ol class="precios"><li><a href="https://www.google.com/maps/search/?api=1&amp;query=39.972111%2C-4.829222"><span><b>Ballenoil</b><span class="meta">Carretera a Cervera de los Montes km 1</span><span class="meta">a 1,0 km · precio de ayer</span></span><span class="precio">1,359<small> €/l</small></span></a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=39.961694%2C-4.844"><span><b>Ballenoil</b><span class="meta">Calle Vicente Leiva, 33</span><span class="meta">a 1,1 km · precio de ayer</span></span><span class="precio">1,359<small> €/l</small></span></a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=39.956833%2C-4.846694"><span><b>Ballenoil</b><span class="meta">Calle Carpinteros, 24</span><span class="meta">a 1,5 km · precio de ayer</span></span><span class="precio">1,359<small> €/l</small></span></a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=39.957639%2C-4.846361"><span><b>Scb Talavera</b><span class="meta">Avenida Portugal, 53</span><span class="meta">a 1,5 km · precio de hace 3 días</span></span><span class="precio">1,359<small> €/l</small></span></a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=39.958%2C-4.849333"><span><b>Gamba Oil</b><span class="meta">Calle Rosa de Luxemburgo, 18</span><span class="meta">a 1,7 km · precio de ayer</span></span><span class="precio">1,359<small> €/l</small></span></a></li></ol><p class="deposito" data-min="1.359" data-media="1.446">Llenar <output>50</output> litros en la más barata cuesta <b class="total">67,95 €</b>, <b class="ahorro">4,35 €</b> menos que en una de precio medio (1,446 €/l).<input type="range" min="10" max="90" step="5" value="50" aria-label="Litros del depósito"></p></div><div class="carburante" data-carburante="gasoleo"><h3 class="sub">Diésel</h3><ol class="precios"><li><a href="https://www.google.com/maps/search/?api=1&amp;query=39.958%2C-4.849333"><span><b>Gamba Oil</b><span class="meta">Calle Rosa de Luxemburgo, 18</span><span class="meta">a 1,7 km · precio de ayer</span></span><span class="precio">1,559<small> €/l</small></span></a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=39.957639%2C-4.846361"><span><b>Scb Talavera</b><span class="meta">Avenida Portugal, 53</span><span class="meta">a 1,5 km · precio de hace 3 días</span></span><span class="precio">1,563<small> €/l</small></span></a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=39.972111%2C-4.829222"><span><b>Ballenoil</b><span class="meta">Carretera a Cervera de los Montes km 1</span><span class="meta">a 1,0 km · precio de ayer</span></span><span class="precio">1,569<small> €/l</small></span></a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=39.961694%2C-4.844"><span><b>Ballenoil</b><span class="meta">Calle Vicente Leiva, 33</span><span class="meta">a 1,1 km · precio de ayer</span></span><span class="precio">1,569<small> €/l</small></span></a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=39.957889%2C-4.84475"><span><b>Azul-Oil</b><span class="meta">Avenida Portugal, 63</span><span class="meta">a 1,3 km · precio de hace 3 días</span></span><span class="precio">1,569<small> €/l</small></span></a></li></ol><p class="deposito" data-min="1.559" data-media="1.653">Llenar <output>50</output> litros en la más barata cuesta <b class="total">77,95 €</b>, <b class="ahorro">4,70 €</b> menos que en una de precio medio (1,653 €/l).<input type="range" min="10" max="90" step="5" value="50" aria-label="Litros del depósito"></p></div><p class="nota">Entre 31 estaciones a menos de 15 km del centro. A igual precio, primero la más cercana. El precio lo declara cada estación.</p></section>
+<section id="agenda" class="panel"><header><h2>Agenda de la semana</h2><p class="fuente">Ayuntamiento de Talavera</p></header><ul class="lista agenda"><li><time datetime="2026-12-31"><b>31</b>dic</time><div><h3>XLIV SAN SILVESTRE TALAVERA 2026</h3><p class="meta"><span data-fecha="2026-12-31">Jueves</span> · 16:30 h</p></div></li><li><time datetime="2027-01-02"><b>2</b>ene</time><div><h3>XIV LIGA de TENIS Municipal CATEGORIA ORO 2026-2027</h3><p class="meta"><span data-fecha="2027-01-02">Sábado</span> · hasta el 3 de enero</p></div></li></ul><p class="nota">La agenda municipal no recoge todos los actos de la ciudad. <a href="https://talavera.es/agenda/">Ver la agenda completa</a>.</p></section>
 </div>
-<footer>
-  Web independiente, no oficial. Datos públicos citados arriba, sin inventar.<br>
-  Hecha por <a href="https://github.com/javiergonzalezmartinez">Javier González Martínez</a> ·
-  <a href="https://github.com/javiergonzalezmartinez/talavera-hoy">código</a>
-</footer>
+<div>
+<section id="tiempo" class="panel"><header><h2>El tiempo</h2><p class="fuente">Open-Meteo · predicción de las 11:24</p></header><ul class="dias"><li data-fecha="2026-12-31" data-dia="Jueves"><span class="dia">Hoy</span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-nube"/></svg><span class="cielo">Cubierto</span><span class="llu" title="Probabilidad de lluvia"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gota"/></svg>0%</span><span class="rango"><b class="min">5°</b><i><u style="left:36%;right:0%"></u></i><b>12°</b></span></li><li data-fecha="2027-01-01" data-dia="Viernes"><span class="dia">Mañana</span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-nube"/></svg><span class="cielo">Cubierto</span><span class="llu" title="Probabilidad de lluvia"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gota"/></svg>0%</span><span class="rango"><b class="min">1°</b><i><u style="left:0%;right:9%"></u></i><b>11°</b></span></li></ul></section>
+<section id="noticias" class="panel"><header><h2>Qué se cuenta</h2><p class="fuente">La Tribuna y el Ayuntamiento</p></header><div class="avisos"><h3>Avisos</h3><ul><li><a href="https://talavera.es/noticias/el-ayuntamiento-pide-la-colaboracion-ciudadana-para-mantener-limpia-talavera-durante-nochevieja-y-ano-nuevo/">El Ayuntamiento pide la colaboración ciudadana para mantener limpia Talavera durante Nochevieja y Año Nuevo</a><span class="meta">Ayuntamiento · 30 dic</span></li></ul></div><ul class="lista titulares"><li><a href="https://www.latribunadetalavera.es/noticia/z6581dce5-72b2-424b-a239e546c91a6f5e/202612/el-tajo-cierra-el-ano-con-un-descenso-de-caudal-sobre-2025">El Tajo cierra el año con un descenso de caudal sobre 2025</a><span class="meta">La Tribuna de Talavera</span></li><li><a href="https://www.latribunadetalavera.es/noticia/zbbdfe449-d648-42dc-85b8a6a43569d825/202612/el-torneo-solidario-de-futbol-sala-vuelve-el-sabado-al-1-mayo">El Torneo Solidario de Fútbol Sala vuelve el sábado al 1ºMayo</a><span class="meta">La Tribuna de Talavera</span></li><li><a href="https://www.latribunadetalavera.es/noticia/z400b3a5f-c317-4e59-9f63dbf349c1bb79/202612/la-muralla-del-charcon-abrira-al-publico-los-fines-de-semana">La muralla del Charcón abrirá al público los fines de semana</a><span class="meta">La Tribuna de Talavera</span></li><li><a href="https://www.latribunadetalavera.es/noticia/z509b64c0-b723-4d5a-8203862a797e4a3f/202612/los-primeros-pedidos-de-reyes-llegan-al-hospital-de-talavera">Los primeros pedidos de Reyes llegan al Hospital de Talavera</a><span class="meta">La Tribuna de Talavera</span></li><li><a href="https://talavera.es/noticias/talavera-rinde-homenaje-a-los-150-anos-del-ferrocarril-con-un-mural-ceramico/">Talavera rinde homenaje a los 150 años del ferrocarril con un mural cerámico</a><span class="meta">Ayuntamiento · 29 dic</span></li><li><a href="https://talavera.es/noticias/exito-de-participacion-en-la-ruta-tematica-tradiciones-de-navidad/">Éxito de participación en la ruta temática ‘Tradiciones de Navidad’</a><span class="meta">Ayuntamiento · 28 dic</span></li><li><a href="https://talavera.es/noticias/la-san-silvestre-bate-su-record-historico-con-mas-de-4-000-corredores-para-despedir-2026/">La San Silvestre bate su récord histórico con más de 4.000 corredores para despedir 2026</a><span class="meta">Ayuntamiento · 28 dic</span></li></ul></section>
+<section id="festivos" class="panel"><header><h2>Próximos festivos</h2><p class="fuente">Calendario laboral de Castilla-La Mancha y fiestas locales</p></header><ul class="lista festivos"><li data-festivo="2027-01-01"><b>Año Nuevo</b><span class="meta">Viernes 1 de enero</span><span class="falta"></span></li><li data-festivo="2027-01-06"><b>Reyes</b><span class="meta">Miércoles 6 de enero</span><span class="falta"></span></li><li data-festivo="2027-03-25"><b>Jueves Santo</b><span class="meta">Jueves 25 de marzo</span><span class="falta"></span></li><li data-festivo="2027-03-26"><b>Viernes Santo</b><span class="meta">Viernes 26 de marzo</span><span class="falta"></span></li></ul></section>
+</div>
+</div>
+<section id="telefonos" class="telefonos"><h2>Teléfonos a mano</h2><ul><li><a href="tel:112"><span>Emergencias y bomberos</span><b>112</b></a></li><li><a href="tel:092"><span>Policía Local</span><b>092</b></a></li><li><a href="tel:091"><span>Policía Nacional</span><b>091</b></a></li><li><a href="tel:925720060"><span>Guardia Civil</span><b>925 72 00 60</b></a></li><li><a href="tel:925803600"><span>Hospital Nuestra Señora del Prado</span><b>925 80 36 00</b></a></li><li><a href="tel:925820004"><span>Protección Civil</span><b>925 82 00 04</b></a></li><li><a href="tel:925720100"><span>Ayuntamiento</span><b>925 72 01 00</b></a></li><li><a href="tel:925721472"><span>Radio Taxi</span><b>925 72 14 72</b></a></li><li><a href="tel:925800400"><span>Estación de autobuses</span><b>925 80 04 00</b></a></li></ul></section>
 </main>
+<div class="azulejos" aria-hidden="true"></div>
+<footer class="ancho">
+  <p><b>De dónde sale cada dato.</b>
+  <a href="https://farmaciasdeguardia.cofcam.es/">Colegio de Farmacéuticos de Castilla-La Mancha</a>,
+  <a href="https://geoportalgasolineras.es/">Geoportal de carburantes del MITECO</a>,
+  <a href="https://open-meteo.com/">Open-Meteo</a>,
+  <a href="https://talavera.es/noticias/">noticias</a>, <a href="https://talavera.es/agenda/">agenda</a> y
+  <a href="https://talavera.es/telefonos-municipales/">teléfonos</a> del Ayuntamiento y
+  <a href="https://www.latribunadetalavera.es/seccion/-/Talavera">La Tribuna de Talavera</a>.
+  Se recogen cada mañana y pueden cambiar durante el día.</p>
+  <p>Web independiente, no oficial. Hecha por <a href="https://github.com/javiergonzalezmartinez">Javier González Martínez</a>
+  (<a href="https://github.com/javiergonzalezmartinez/talavera-hoy">código</a>).</p>
+</footer>
+<script type="application/json" id="datos">{"fecha":"2026-12-31","horas":[],"cielos":{"0":["Despejado","sol"],"1":["Poco nuboso","claros"],"2":["Nubes y claros","claros"],"3":["Cubierto","nube"],"45":["Niebla","niebla"],"48":["Niebla helada","niebla"],"51":["Llovizna débil","lluvia"],"53":["Llovizna","lluvia"],"55":["Llovizna fuerte","lluvia"],"56":["Llovizna helada","lluvia"],"57":["Llovizna helada","lluvia"],"61":["Lluvia débil","lluvia"],"63":["Lluvia","lluvia"],"65":["Lluvia fuerte","lluvia"],"66":["Lluvia helada","lluvia"],"67":["Lluvia helada","lluvia"],"71":["Nieve débil","nieve"],"73":["Nieve","nieve"],"75":["Nieve fuerte","nieve"],"77":["Nieve granulada","nieve"],"80":["Chubascos","lluvia"],"81":["Chubascos","lluvia"],"82":["Chubascos fuertes","lluvia"],"85":["Chubascos de nieve","nieve"],"86":["Chubascos de nieve","nieve"],"95":["Tormenta","tormenta"],"96":["Tormenta con granizo","tormenta"],"99":["Tormenta fuerte","tormenta"]},"url":"https://javiergonzalezmartinez.github.io/talavera-hoy/"}</script>
+<script>
+/* Todo lo que depende del momento en que se mira la página. Sin esto, la página
+   sigue enseñando los horarios y los precios; solo pierde el «ahora». */
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("datos").textContent);
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var MADRID = { timeZone: "Europe/Madrid" };
+
+  function reloj(d) {
+    return d.toLocaleTimeString("es-ES", { timeZone: "Europe/Madrid", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  }
+  // "2026-12-31" en Madrid, esté donde esté quien mira
+  function fechaMadrid(d) {
+    return d.toLocaleDateString("sv-SE", MADRID);
+  }
+  function diasEntre(a, b) {
+    return Math.round((Date.parse(b + "T12:00Z") - Date.parse(a + "T12:00Z")) / 864e5);
+  }
+  function euros(n, dec) { return n.toFixed(dec).replace(".", ","); }
+  function guardar(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* sin almacenamiento */ } }
+  function leer(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function poner(id, k, v, s) {
+    var c = document.getElementById(id);
+    if (!c) return;
+    $(".k", c).textContent = k; $("strong", c).textContent = v; $(".s", c).textContent = s;
+  }
+
+  // ------------------------------------------------ farmacias
+  function farmacias(ahora) {
+    var filas = $$(".farmacia[data-ini]");
+    if (!filas.length) return;
+    var abiertas = [], futuras = [];
+    filas.forEach(function (li) {
+      var ini = new Date(li.dataset.ini), fin = new Date(li.dataset.fin), e = $(".estado", li);
+      var abierta = ini <= ahora && ahora < fin, pasada = fin <= ahora;
+      li.classList.toggle("abierta", abierta);
+      li.classList.toggle("pasada", pasada);
+      li.orden = abierta ? 0 : pasada ? 2 : 1;
+      e.hidden = false;
+      e.textContent = abierta ? "Abierta ahora" : pasada ? "Turno terminado" : "Abre a las " + reloj(ini);
+      if (abierta) abiertas.push(li); else if (!pasada) futuras.push(li);
+    });
+    filas.sort(function (a, b) { return a.orden - b.orden; })
+      .forEach(function (li, i) { if (li.parentNode.children[i] !== li) li.parentNode.insertBefore(li, li.parentNode.children[i]); });
+    $("#sin-guardia").hidden = abiertas.length + futuras.length > 0;
+    if (abiertas.length) {
+      poner("c-farmacia", "Farmacia abierta ahora", abiertas[0].dataset.calle,
+        "hasta las " + reloj(new Date(abiertas[0].dataset.fin)) +
+        (abiertas.length > 1 ? " · y " + (abiertas.length - 1) + " más" : ""));
+    } else if (futuras.length) {
+      poner("c-farmacia", "Próxima farmacia de guardia", futuras[0].dataset.calle, "desde las " + reloj(new Date(futuras[0].dataset.ini)));
+    } else {
+      poner("c-farmacia", "Farmacia de guardia", "Turnos terminados", "consulta el Colegio");
+    }
+  }
+
+  // ------------------------------------------------ fechas
+  function fechas(ahora) {
+    var hoy = fechaMadrid(ahora), pasados = diasEntre(D.fecha, hoy), c = $("#caducado");
+    c.hidden = pasados < 1;
+    if (pasados >= 1) {
+      c.textContent = "Estos datos son " + (pasados === 1 ? "de ayer" : "de hace " + pasados + " días") +
+        ". Los de hoy se publican por la mañana.";
+    }
+    $$(".frase").forEach(function (f) { f.hidden = pasados >= 1; });
+    $$(".dias li").forEach(function (li) {
+      var n = diasEntre(hoy, li.dataset.fecha);
+      li.hidden = n < 0;
+      $(".dia", li).textContent = n === 0 ? "Hoy" : n === 1 ? "Mañana" : li.dataset.dia;
+    });
+    $$(".agenda [data-fecha]").forEach(function (s) {
+      var n = diasEntre(hoy, s.dataset.fecha);
+      if (n === 0) s.textContent = "Hoy"; else if (n === 1) s.textContent = "Mañana";
+    });
+    $$("[data-festivo]").forEach(function (li) {
+      var n = diasEntre(hoy, li.dataset.festivo);
+      li.hidden = n < 0;
+      $(".falta", li).textContent = n === 0 ? "Hoy" : n === 1 ? "Mañana" : "en " + n + " días";
+    });
+  }
+
+  // ------------------------------------------------ gráficas
+  var NS = "http://www.w3.org/2000/svg";
+  function el(padre, tipo, at, texto) {
+    var n = document.createElementNS(NS, tipo);
+    for (var k in at) n.setAttribute(k, at[k]);
+    if (texto !== undefined) n.textContent = texto;
+    padre.appendChild(n);
+    return n;
+  }
+  /* puntos: [{v, eje, globo}]. tipo: "linea" (escala ajustada) o "barras" (0 a 100) */
+  function grafica(caja, puntos, o) {
+    var W = caja.clientWidth, H = o.alto, arr = o.tipo === "barras" ? 6 : 24, aba = 24, lado = 14;
+    if (!W) return;
+    caja.textContent = "";
+    var svg = el(caja, "svg", { viewBox: "0 0 " + W + " " + H, height: H, role: "img", "aria-label": o.titulo });
+    var vs = puntos.map(function (p) { return p.v; });
+    var min = o.tipo === "barras" ? 0 : Math.min.apply(null, vs), max = o.tipo === "barras" ? 100 : Math.max.apply(null, vs);
+    var paso = (W - 2 * lado) / Math.max(1, puntos.length - 1), base = H - aba;
+    var x = function (i) { return lado + i * paso; };
+    var y = function (v) { return max === min ? (arr + base) / 2 : base - 8 * (o.tipo !== "barras") - (v - min) / (max - min) * (base - arr - 8 * (o.tipo !== "barras")); };
+    el(svg, "path", { d: "M0 " + base + "H" + W, stroke: "var(--linea)" });
+    puntos.forEach(function (p, i) {
+      if (p.eje) el(svg, "text", { x: Math.min(Math.max(x(i), 14), W - 16), y: H - 5, "text-anchor": "middle" }, p.eje);
+    });
+    if (o.tipo === "barras") {
+      var an = Math.min(14, paso - 2);
+      puntos.forEach(function (p, i) {
+        if (!p.v) return;
+        var t = y(p.v), r = Math.min(4, an / 2, base - t);
+        el(svg, "path", { fill: "var(--serie)", d: "M" + (x(i) - an / 2) + " " + base + "V" + (t + r) + "q0 " + -r + " " + r + " " + -r +
+          "h" + (an - 2 * r) + "q" + r + " 0 " + r + " " + r + "V" + base + "Z" });
+      });
+    } else {
+      var d = puntos.map(function (p, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(p.v).toFixed(1); }).join("");
+      el(svg, "path", { d: d + "L" + x(puntos.length - 1) + " " + base + "L" + x(0) + " " + base + "Z", fill: "var(--serie)", opacity: ".1" });
+      el(svg, "path", { d: d, fill: "none", stroke: "var(--serie)", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" });
+      var marcas = max === min ? [vs.length - 1] : [vs.indexOf(max), vs.indexOf(min)];
+      marcas.forEach(function (i) {
+        el(svg, "circle", { cx: x(i), cy: y(vs[i]), r: 5, fill: "var(--serie)", stroke: "var(--esmalte)", "stroke-width": 2 });
+        el(svg, "text", { x: Math.min(Math.max(x(i), 18), W - 18), y: y(vs[i]) - 10, "text-anchor": "middle", "class": "fuerte" }, o.formato(vs[i]));
+      });
+    }
+    var guia = el(svg, "path", { stroke: "var(--suave)", visibility: "hidden" });
+    var globo = document.createElement("div");
+    globo.className = "globo"; globo.hidden = true;
+    caja.appendChild(globo);
+    caja.onpointermove = caja.onpointerdown = function (e) {
+      var i = Math.round((e.clientX - caja.getBoundingClientRect().left - lado) / paso);
+      i = Math.max(0, Math.min(puntos.length - 1, i));
+      guia.setAttribute("d", "M" + x(i) + " " + arr + "V" + base);
+      guia.setAttribute("visibility", "visible");
+      globo.hidden = false;
+      globo.textContent = puntos[i].globo;
+      var m = globo.offsetWidth / 2;
+      globo.style.left = Math.min(Math.max(x(i), m), W - m) + "px";
+    };
+    caja.onpointerleave = function () { globo.hidden = true; guia.setAttribute("visibility", "hidden"); };
+  }
+
+  // ------------------------------------------------ tiempo por horas
+  function horas(ahora) {
+    // las horas de la predicción vienen en hora de Madrid: se comparan como texto
+    var clave = fechaMadrid(ahora) + "T" + reloj(ahora).slice(0, 2) + ":00";
+    var prox = D.horas.filter(function (h) { return h.hora >= clave; }).slice(0, 24);
+    var caja = $("#horas");
+    if (!caja) return;
+    caja.hidden = prox.length < 6;
+    if (!prox.length || prox[0].hora !== clave) return;
+    var cielo = function (h) { return (D.cielos[h.codigo] || ["Sin descripción"])[0]; };
+    poner("c-tiempo", "Previsto a esta hora", prox[0].temp + "°", cielo(prox[0]));
+    if (caja.hidden) return;
+    var eje = function (h) { var n = +h.hora.slice(11, 13); return n % 6 === 0 ? n + " h" : ""; };
+    grafica($("#g-temp"), prox.map(function (h) {
+      return { v: h.temp, eje: eje(h), globo: h.hora.slice(11, 16) + " · " + h.temp + "° · " + cielo(h) };
+    }), { tipo: "linea", alto: 132, titulo: "Temperatura prevista en las próximas horas", formato: function (v) { return v + "°"; } });
+    var conDato = prox.filter(function (h) { return h.lluvia !== null; });
+    var pico = conDato.reduce(function (a, h) { return !a || h.lluvia > a.lluvia ? h : a; }, null);
+    var llueve = pico && pico.lluvia >= 10;
+    $("#t-lluvia").textContent = !pico ? "" : llueve
+      ? "Probabilidad de lluvia: hasta un " + pico.lluvia + "%, a las " + pico.hora.slice(11, 16) + "."
+      : "Sin lluvia prevista en estas horas.";
+    $("#g-lluvia").hidden = !llueve;
+    if (llueve) {
+      grafica($("#g-lluvia"), prox.map(function (h) {
+        return { v: h.lluvia || 0, eje: eje(h), globo: h.hora.slice(11, 16) + " · lluvia " + (h.lluvia === null ? "sin dato" : h.lluvia + "%") };
+      }), { tipo: "barras", alto: 92, titulo: "Probabilidad de lluvia por horas" });
+    }
+    var cuerpo = $("#horas tbody");
+    cuerpo.textContent = "";
+    prox.forEach(function (h) {
+      var tr = document.createElement("tr");
+      [h.hora.slice(11, 16), cielo(h), h.temp + "°", h.lluvia === null ? "–" : h.lluvia + "%", h.viento === null ? "–" : h.viento + " km/h"]
+        .forEach(function (t) { tr.appendChild(document.createElement("td")).textContent = t; });
+      cuerpo.appendChild(tr);
+    });
+  }
+
+  // ------------------------------------------------ gasolina
+  function historicos() {
+    $$(".historico").forEach(function (c) {
+      var s = JSON.parse(c.dataset.serie), cada = Math.ceil(s.length / 4);
+      grafica(c, s.map(function (p, i) {
+        var f = +p.f.slice(8) + "/" + +p.f.slice(5, 7);
+        return { v: p.v, eje: i % cada === 0 ? f : "", globo: f + " · " + euros(p.v, 3) + " €" };
+      }), { tipo: "linea", alto: 120, titulo: "Precio mínimo de cada día", formato: function (v) { return euros(v, 3); } });
+    });
+  }
+  function carburante(cual) {
+    $$("[data-carburante]").forEach(function (p) { p.hidden = p.dataset.carburante !== cual; });
+    $$("[data-ver]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.ver === cual)); });
+    historicos();
+  }
+  function litros(n) {
+    $$(".deposito").forEach(function (p) {
+      var min = +p.dataset.min, media = +p.dataset.media;
+      $("output", p).textContent = n;
+      $("input", p).value = n;
+      $(".total", p).textContent = euros(n * min, 2) + " €";
+      $(".ahorro", p).textContent = euros(n * (media - min), 2) + " €";
+    });
+  }
+  var selector = $(".selector");
+  if (selector) {
+    selector.hidden = false;
+    $("#gasolina").classList.add("con-selector");
+    selector.addEventListener("click", function (e) {
+      var v = e.target.dataset.ver;
+      if (v) { guardar("carburante", v); carburante(v); }
+    });
+    carburante(leer("carburante") === "gasoleo" ? "gasoleo" : "g95");
+  } else { historicos(); }
+  $$(".deposito input").forEach(function (i) {
+    i.addEventListener("input", function () { guardar("litros", i.value); litros(+i.value); });
+  });
+  var l = +leer("litros");
+  if (l >= 10 && l <= 90) litros(l);
+
+  // ------------------------------------------------ compartir
+  var boton = $("#compartir");
+  boton.hidden = false;
+  boton.addEventListener("click", function () {
+    var lineas = ["Talavera hoy"], c = $("#c-farmacia"), g = $("#c-gasolina"), f = $(".frase");
+    if (f && !f.hidden) lineas.push(f.textContent);
+    if (c) lineas.push($(".k", c).textContent + ": " + $("strong", c).textContent + ", " + $(".s", c).textContent);
+    if (g) lineas.push($(".k", g).textContent + " " + $("strong", g).textContent + " (" + $(".s", g).textContent + ")");
+    var texto = lineas.join("\n");
+    if (navigator.share) navigator.share({ text: texto, url: D.url }).catch(function () { /* cancelado */ });
+    else window.open("https://wa.me/?text=" + encodeURIComponent(texto + "\n" + D.url), "_blank", "noopener");
+  });
+
+  // ------------------------------------------------ en marcha
+  function todo() {
+    var ahora = new Date();
+    fechas(ahora); farmacias(ahora); horas(ahora);
+  }
+  todo();
+  setInterval(function () { if (!document.hidden) todo(); }, 60000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) todo(); });
+  var ancho = innerWidth;
+  addEventListener("resize", function () {
+    if (innerWidth !== ancho) { ancho = innerWidth; horas(new Date()); historicos(); }
+  });
+})();
+</script>
 </body>
 </html>

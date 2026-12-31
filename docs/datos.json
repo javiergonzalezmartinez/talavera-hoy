@@ -75,6 +75,18 @@
  ],
  "farmacias": [
   {
+   "nombre": "ENRIQUE MARTIN AMAGO (FARMACIA CAPITAN)",
+   "direccion": "C/ PRADO, 9",
+   "telefono": "925801442",
+   "telefono2": "",
+   "turno": "noche",
+   "hora_inicio": "21:00",
+   "hora_fin": "09:00",
+   "inicio": "2026-12-31T21:00:00+01:00",
+   "fin": "2027-01-01T09:00:00+01:00",
+   "localizada": false
+  },
+  {
    "nombre": "JUAN CARLOS MAYO HIERRO",
    "direccion": "C/TRINIDAD, 20",
    "telefono": "925805553",
@@ -82,7 +94,8 @@
    "turno": "día",
    "hora_inicio": "09:00",
    "hora_fin": "21:00",
-   "abierta": true,
+   "inicio": "2026-12-31T09:00:00+01:00",
+   "fin": "2026-12-31T21:00:00+01:00",
    "localizada": false
   },
   {
@@ -93,56 +106,73 @@
    "turno": "día",
    "hora_inicio": "09:00",
    "hora_fin": "21:00",
-   "abierta": true,
-   "localizada": false
-  },
-  {
-   "nombre": "ENRIQUE MARTIN AMAGO (FARMACIA CAPITAN)",
-   "direccion": "C/ PRADO, 9",
-   "telefono": "925801442",
-   "telefono2": "",
-   "turno": "noche",
-   "hora_inicio": "21:00",
-   "hora_fin": "09:00",
-   "abierta": false,
+   "inicio": "2026-12-31T09:00:00+01:00",
+   "fin": "2026-12-31T21:00:00+01:00",
    "localizada": false
   }
  ],
  "gasolina": {
   "actualizado": "31/12/2026 11:00",
+  "total": 31,
+  "medias": {
+   "g95": 1.446,
+   "gasoleo": 1.653
+  },
   "g95": [
    {
     "rotulo": "BALLENOIL",
-    "direccion": "POLIGONO SECTOR 7 PARCELA 2, SN",
-    "localidad": "CAZALEGAS",
-    "lat": 39.973389,
-    "lon": -4.752528,
-    "g95": 1.359,
-    "ga": 1.569,
-    "hora": "30/12/2026 10:44",
-    "km": 6.8
-   },
-   {
-    "rotulo": "BALLENOIL",
-    "direccion": "CARRETERA SOTO DE CAZALEGAS SECTOR 9-B, ANTIGUA NV - KM.108,6 KM. 108,6",
-    "localidad": "CAZALEGAS",
-    "lat": 39.976417,
-    "lon": -4.745028,
-    "g95": 1.359,
-    "ga": 1.569,
-    "hora": "30/12/2026 10:44",
-    "km": 7.4
-   },
-   {
-    "rotulo": "BALLENOIL",
-    "direccion": "CARRETERA N-V KM 114 PARQUE COMERCIAL EL GOLF KM. 114",
+    "direccion": "CARRETERA A CERVERA DE LOS MONTES KM. 1",
     "localidad": "TALAVERA DE LA REINA",
-    "lat": 39.965222,
-    "lon": -4.796472,
+    "lat": 39.972111,
+    "lon": -4.829222,
     "g95": 1.359,
     "ga": 1.569,
     "hora": "30/12/2026 10:44",
-    "km": 2.9
+    "km": 1.0
+   },
+   {
+    "rotulo": "BALLENOIL",
+    "direccion": "CALLE VICENTE LEIVA, 33",
+    "localidad": "TALAVERA DE LA REINA",
+    "lat": 39.961694,
+    "lon": -4.844,
+    "g95": 1.359,
+    "ga": 1.569,
+    "hora": "30/12/2026 10:44",
+    "km": 1.1
+   },
+   {
+    "rotulo": "BALLENOIL",
+    "direccion": "CALLE CARPINTEROS, 24",
+    "localidad": "TALAVERA DE LA REINA",
+    "lat": 39.956833,
+    "lon": -4.846694,
+    "g95": 1.359,
+    "ga": 1.569,
+    "hora": "30/12/2026 10:44",
+    "km": 1.5
+   },
+   {
+    "rotulo": "SCB TALAVERA",
+    "direccion": "AVENIDA PORTUGAL, 53",
+    "localidad": "TALAVERA DE LA REINA",
+    "lat": 39.957639,
+    "lon": -4.846361,
+    "g95": 1.359,
+    "ga": 1.563,
+    "hora": "28/12/2026 12:53",
+    "km": 1.5
+   },
+   {
+    "rotulo": "GAMBA OIL",
+    "direccion": "CALLE ROSA DE LUXEMBURGO, 18",
+    "localidad": "TALAVERA DE LA REINA",
+    "lat": 39.958,
+    "lon": -4.849333,
+    "g95": 1.359,
+    "ga": 1.559,
+    "hora": "30/12/2026 09:31",
+    "km": 1.7
    }
   ],
   "gasoleo": [
@@ -170,17 +200,38 @@
    },
    {
     "rotulo": "BALLENOIL",
-    "direccion": "POLIGONO SECTOR 7 PARCELA 2, SN",
-    "localidad": "CAZALEGAS",
-    "lat": 39.973389,
-    "lon": -4.752528,
+    "direccion": "CARRETERA A CERVERA DE LOS MONTES KM. 1",
+    "localidad": "TALAVERA DE LA REINA",
+    "lat": 39.972111,
+    "lon": -4.829222,
     "g95": 1.359,
     "ga": 1.569,
     "hora": "30/12/2026 10:44",
-    "km": 6.8
+    "km": 1.0
+   },
+   {
+    "rotulo": "BALLENOIL",
+    "direccion": "CALLE VICENTE LEIVA, 33",
+    "localidad": "TALAVERA DE LA REINA",
+    "lat": 39.961694,
+    "lon": -4.844,
+    "g95": 1.359,
+    "ga": 1.569,
+    "hora": "30/12/2026 10:44",
+    "km": 1.1
+   },
+   {
+    "rotulo": "AZUL-OIL",
+    "direccion": "AVENIDA PORTUGAL, 63",
+    "localidad": "TALAVERA DE LA REINA",
+    "lat": 39.957889,
+    "lon": -4.84475,
+    "g95": 1.369,
+    "ga": 1.569,
+    "hora": "28/12/2026 09:56",
+    "km": 1.3
    }
-  ],
-  "total": 31
+  ]
  },
  "agenda": [
   {
@@ -203,12 +254,6 @@
   }
  ],
  "tiempo": {
-  "ahora": {
-   "temp": 8,
-   "cielo": "Poco nuboso",
-   "icono": "🌤️",
-   "viento": 7
-  },
   "dias": [
    {
     "fecha": "2026-12-31",
@@ -229,6 +274,7 @@
     "lluvia": 0
    }
   ],
+  "horas": [],
   "fuente": "Open-Meteo"
  },
  "fallos": {}

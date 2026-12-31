@@ -2,11 +2,12 @@
 
 Una página, un día. Lo que hace falta saber hoy en Talavera de la Reina:
 
-- **Farmacias de guardia** del día, con turno de día y de noche, dirección y teléfono.
-- **El tiempo** de hoy y de mañana, y lo que está cayendo ahora.
-- **La gasolina más barata** en 15 km a la redonda, gasolina 95 y diésel.
+- **Farmacias de guardia**: cuál está abierta en el momento de mirar, con teléfono y cómo llegar.
+- **El tiempo** de las próximas 24 horas, hora a hora, y de los próximos días.
+- **La gasolina más barata** en 15 km a la redonda, 95 y diésel: cuánto se ahorra al llenar
+  el depósito y cómo cambia el precio de un día a otro.
 - **Qué pasa hoy**: avisos del Ayuntamiento y titulares del Ayuntamiento y de La Tribuna.
-- **Agenda** municipal de la semana.
+- **Agenda** municipal de la semana, **próximos festivos** y **teléfonos** a mano.
 
 En vivo: <https://javiergonzalezmartinez.github.io/talavera-hoy/>
 
@@ -20,6 +21,10 @@ En vivo: <https://javiergonzalezmartinez.github.io/talavera-hoy/>
 | Noticias y avisos | [talavera.es](https://talavera.es/noticias/) (API de WordPress) | Cada mañana |
 | Titulares | [La Tribuna de Talavera](https://www.latribunadetalavera.es/seccion/-/Talavera) | Cada mañana |
 | Agenda | [talavera.es/agenda](https://talavera.es/agenda/) (calendario municipal) | Cada mañana |
+| Festivos | Decreto 34/2026 de Castilla-La Mancha y fiestas locales del DOCM | A mano, cada año, en `datos_fijos.json` |
+| Teléfonos | [talavera.es](https://talavera.es/telefonos-municipales/); el del hospital, [Redacción Médica](https://www.redaccionmedica.com/recursos-salud/hospitales-espana/hospital-general-nuestra-senora-del-prado) | A mano, en `datos_fijos.json` |
+
+Los festivos están cargados hasta diciembre de 2027. Cuando se acaban, la tarjeta desaparece.
 
 Cada tarjeta lleva su propia hora. Si una fuente no responde, la tarjeta lo dice: no se
 rellena un hueco con una estimación.
@@ -40,9 +45,14 @@ como está, con la hora de su última actualización real.
 ## Estructura
 
 ```
-generar.py          # descarga las fuentes, las ordena y monta la página
-docs/index.html     # la página publicada (GitHub Pages, rama main, carpeta /docs)
-docs/datos.json     # los mismos datos, en crudo, por si sirven
+generar.py                 # descarga las fuentes y las ordena
+pagina.py                  # monta el HTML con esos datos
+plantilla/                 # estilos y el JavaScript de «ahora mismo» (van dentro del HTML)
+datos_fijos.json           # festivos y teléfonos, a mano
+docs/index.html            # la página publicada (GitHub Pages, rama main, carpeta /docs)
+docs/datos.json            # los mismos datos, en crudo, por si sirven
+docs/historico.json        # precio mínimo y medio del carburante, un registro por día
+docs/fuentes/              # tipografía Alegreya (licencia OFL)
 ```
 
 ## Aviso

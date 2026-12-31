@@ -1,0 +1,160 @@
+@font-face{font-family:Alegreya;font-weight:800;font-display:swap;src:url(fuentes/alegreya-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Alegreya;font-weight:500;font-display:swap;src:url(fuentes/alegreya-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(fuentes/alegreya-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(fuentes/alegreya-sans-latin-700-normal.woff2) format("woff2")}
+/* Los colores de la loza de Talavera: esmalte blanco, azul cobalto, ocre y verde */
+:root{
+  color-scheme:light dark;
+  --esmalte:#fff; --tinta:#17213b; --suave:#54607a; --linea:#d8deea;
+  --cobalto:#163a86; --enlace:#1c479f; --lavado:#e6ecf8;
+  --ocre:#c4720c; --ocre-lavado:#fdf1dc; --ocre-tinta:#7a4504;
+  --verde:#1f6b45; --verde-lavado:#dff1e6;
+  --serie:#2a5cc4;
+}
+@media (prefers-color-scheme:dark){:root{
+  --esmalte:#0d1425; --tinta:#e9edf7; --suave:#a3afc8; --linea:#2a3654;
+  --cobalto:#0f2558; --enlace:#9dbcff; --lavado:#20305a;
+  --ocre:#e39a3a; --ocre-lavado:#33260f; --ocre-tinta:#f5cd90;
+  --verde:#8fd8ae; --verde-lavado:#17382a;
+  --serie:#5b8cf0;
+}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--esmalte);color:var(--tinta);
+  font:400 18px/1.4 "Alegreya Sans",system-ui,sans-serif;font-variant-numeric:lining-nums tabular-nums}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2{font-family:Alegreya,Georgia,serif;font-weight:800}
+h3{font-size:1em;font-weight:700}
+a{color:var(--enlace);text-underline-offset:.15em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ocre);outline-offset:2px;border-radius:3px}
+.ancho{max-width:1080px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left))}
+
+/* Primera pantalla: el nombre, el día y la farmacia que está abierta */
+.cabecera{background:var(--cobalto);color:#fff;padding-top:env(safe-area-inset-top)}
+.cabecera a{color:#fff}
+.titulo{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 20px;padding-top:16px}
+h1{font-size:clamp(34px,8vw,54px);line-height:1;letter-spacing:-.015em}
+.titulo p{color:#d5dff6}
+#caducado{background:#fdf1dc;color:#7a4504;border-radius:4px;padding:8px 12px;margin-top:14px}
+#farmacias{padding:22px 0 24px}
+#farmacias h2{font:400 18px/1.3 "Alegreya Sans",system-ui,sans-serif;color:#d5dff6}
+#farmacias li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:9px 0}
+#farmacias li>div{flex:1 1 230px;min-width:0}
+#farmacias li p{color:#d5dff6}
+#farmacias li b{color:#fff}
+#farmacias .abierta h3{font-size:clamp(31px,8.4vw,44px);line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+#farmacias .abierta .cuando{color:#fff;font-weight:700}
+#farmacias li:not(.abierta) .local{display:none}
+#farmacias .luego+.luego,#farmacias .abierta+.luego{border-top:1px solid #ffffff3d}
+#farmacias .abierta+.luego{margin-top:12px;padding-top:14px}
+.luego .numero{display:none}
+.luego .botones .boton:last-child{display:none}
+#farmacias .luego>div{flex-basis:180px}
+.botones{display:flex;flex-wrap:wrap;gap:8px}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:.35em;min-height:46px;padding:0 16px;border-radius:5px;font-weight:700;
+  text-decoration:none;border:1.5px solid #ffffff80;white-space:nowrap;background:none}
+.cabecera .abierta .lleno{background:#fff;border-color:#fff;color:#163a86}
+.numero{font-weight:400}
+
+/* Cenefa: un azulejo de 48 px que se repite */
+.azulejos{height:24px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 24'%3E%3Cpath fill='%23fbfcff' d='M0 0h48v24H0z'/%3E%3Cpath fill='%23163a86' d='M0 0h48v2H0zM0 22h48v2H0z'/%3E%3Cg fill='none' stroke='%23163a86' stroke-width='1.6'%3E%3Cpath d='M0 12C6 4 10 4 14 12c4 8 6 8 10 0 4-8 6-8 10 0 4 8 8 8 14 0'/%3E%3C/g%3E%3Cg fill='%232a5cc4'%3E%3Cpath d='M24 12c-3-1-5-4-4-7 3 0 5 3 4 7ZM24 12c3 1 5 4 4 7-3 0-5-3-4-7Z'/%3E%3Cpath d='M0 12c3-1 5-4 4-7C1 5 0 8 0 12ZM48 12c-3 1-5 4-4 7 3 0 4-3 4-7Z'/%3E%3C/g%3E%3Ccircle cx='10' cy='16.5' r='2.2' fill='%23d98a1f'/%3E%3Ccircle cx='38' cy='7.5' r='2.2' fill='%23d98a1f'/%3E%3Ccircle cx='17' cy='7' r='1.5' fill='%23347a52'/%3E%3Ccircle cx='31' cy='17' r='1.5' fill='%23347a52'/%3E%3C/svg%3E") repeat-x center/48px 24px}
+
+.alertas{margin-top:18px}
+.alertas li{border-radius:5px;padding:11px 14px;margin-top:8px;background:#ffd84d;color:#2b2200}
+.alertas .naranja{background:#ff9d2e;color:#2b1500}
+.alertas .rojo{background:#c4161c;color:#fff}
+.alertas a{color:inherit}
+
+/* Secciones sueltas, separadas por una raya: sin tarjetas */
+.columnas>div>section{padding:24px 0 26px;border-top:2px solid var(--serie)}
+#tiempo{border-top:0!important}
+section>header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+main h2{font-size:28px;line-height:1.05}
+.fuente,.meta,.nota,small{color:var(--suave);font-size:16px;line-height:1.35}
+.fuente{text-align:right}
+.nota{margin-top:10px}
+.sub{margin:12px 0 4px}
+
+.ic{width:28px;height:28px;flex:none;fill:none;stroke:var(--suave);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+symbol .s{stroke:var(--ocre)}
+symbol .g{stroke:var(--serie)}
+symbol .tapa{fill:var(--esmalte)}
+.grande{display:flex;align-items:center;gap:10px;line-height:1}
+.grande .ic{width:52px;height:52px;display:block}
+.grande b{font-size:56px}
+#t-cielo{font-size:20px;line-height:1.2;display:block}
+#t-lluvia{margin-top:6px}
+.dias{margin-top:14px}
+.dias li{display:grid;grid-template-columns:5.2em 28px minmax(0,1fr) auto;align-items:center;gap:12px;padding:7px 0;border-top:1px solid var(--linea)}
+.cielo{line-height:1.2}
+.cielo small{display:block}
+.temp{color:var(--suave);white-space:nowrap}
+.temp b{color:var(--tinta);display:inline-block;min-width:2em;text-align:right;margin-right:4px}
+
+.grafica{position:relative;margin-top:8px;touch-action:pan-y}
+.grafica svg{display:block;width:100%;overflow:visible}
+.grafica text{font:400 15px "Alegreya Sans",system-ui,sans-serif;fill:var(--suave)}
+.grafica .fuerte{fill:var(--tinta);font-weight:700;font-size:16px}
+.globo{position:absolute;top:0;transform:translateX(-50%);background:var(--tinta);color:var(--esmalte);
+  border-radius:4px;padding:3px 9px;font-size:16px;white-space:nowrap;pointer-events:none}
+
+.selector{display:flex;gap:clamp(12px,5vw,22px);margin-bottom:6px}
+.selector button{min-height:44px;padding:0;color:var(--suave);background:none;border:0;border-bottom:3px solid transparent;white-space:nowrap}
+.selector [aria-pressed=true]{color:var(--tinta);font-weight:700;border-color:var(--ocre)}
+.con-selector [data-panel]>.sub:first-child{display:none}
+.horario li{display:flex;align-items:baseline;gap:14px;padding:8px 0;border-top:1px solid var(--linea)}
+.horario li:first-child{border-top:0}
+.horario b{font-size:23px;line-height:1.1;min-width:2.5em}
+.horario .estacion{margin-left:auto;color:var(--suave)}
+.horario .llega{color:var(--suave)}
+.horario .corte{border-top:0;padding:12px 0 0;font-weight:700}
+.mas{min-height:44px;padding:0;border:0;background:none;color:var(--enlace);text-decoration:underline;text-underline-offset:.15em}
+
+.precio{margin-top:8px}
+.precio b{font-size:38px;line-height:1}
+.estaciones+.precio{margin-top:14px;padding-top:12px;border-top:1px solid var(--linea)}
+.estaciones+.precio b{font-size:28px}
+.estaciones a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:7px 0;color:inherit;text-decoration:none;line-height:1.25}
+.estaciones a:hover b{text-decoration:underline}
+.estaciones .calle{color:var(--suave);grid-column:1}
+.estaciones .km{grid-column:2;grid-row:1/3;align-self:center;color:var(--suave)}
+
+.jornada{margin-top:14px}
+.jornada h3{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}
+.festivo{color:var(--ocre-tinta);background:var(--ocre-lavado);border-radius:4px;padding:0 8px}
+.jornada li{display:flex;gap:12px;padding:5px 0;line-height:1.3}
+.jornada .hora{flex:none;width:3em;font-weight:400;color:var(--suave)}
+.jornada li p,.visitas p{color:var(--suave)}
+.visitas{margin-top:18px}
+.visitas li{padding:5px 0;line-height:1.3}
+.titulares li{padding:9px 0;line-height:1.28}
+.titulares li:first-child{padding-top:0}
+.titulares a{color:var(--tinta);font-weight:700;text-decoration:none;font-size:19px}
+.titulares a:hover{text-decoration:underline}
+.titulares .meta{white-space:nowrap}
+.titulares .aviso{background:var(--ocre-lavado);border-radius:5px;padding:10px 13px;margin-bottom:6px}
+.aviso a,.aviso .meta{color:var(--ocre-tinta)}
+#telefonos ul{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+#telefonos a{display:block;padding:8px 0;color:var(--suave);text-decoration:none;line-height:1.2}
+#telefonos b{display:block;color:var(--enlace);font-size:20px}
+
+footer{padding-top:20px!important;padding-bottom:36px!important;color:var(--suave);font-size:16px}
+footer p{max-width:62em}
+footer p+p{margin-top:10px}
+footer .lleno{background:#1c479f;border-color:#1c479f;color:#fff;font-size:18px}
+
+@media (max-width:519px){.cabecera .abierta .botones{width:100%}.cabecera .abierta .boton{flex:1}}
+@media (max-width:859px){
+  .columnas,.columnas>div{display:contents}
+  main{display:flex;flex-direction:column}
+  #tiempo{order:1}#trenes{order:2}#gasolina{order:3}#planes{order:4}#luz{order:5}#noticias{order:6}#telefonos{order:7}
+}
+@media (min-width:860px){
+  .columnas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 64px;padding:10px 0 20px}
+  .columnas>div:last-child>section:first-child{border-top:0}
+  #farmacias{padding:26px 0 30px}
+}
+@media print{.azulejos,.botones,#compartir,.mas{display:none!important}}

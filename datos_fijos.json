@@ -1,0 +1,157 @@
+{
+ "_citas": "Actos con fecha, a mano. Se dejan de enseñar solos al pasar «hasta» (o «inicio» si no lo lleva).",
+ "citas": [
+  {
+   "inicio": "2026-12-31T16:30",
+   "titulo": "San Silvestre",
+   "detalle": "Categorías infantiles a las 16:30. La absoluta sale a las 18:00 de la avenida de Extremadura.",
+   "sustituye": "SAN SILVESTRE",
+   "fuente": "https://talavera.es/noticias/la-san-silvestre-bate-su-record-historico-con-mas-de-4-000-corredores-para-despedir-2026/"
+  },
+  {
+   "inicio": "2027-01-01T19:00",
+   "titulo": "Concierto de Año Nuevo",
+   "detalle": "Orquesta Sinfónica de Talavera, en el Teatro Palenque.",
+   "fuente": "https://www.covertalavera.com/navidad-talavera-2026-programacion/"
+  },
+  {
+   "inicio": "2027-01-05T18:30",
+   "titulo": "Cabalgata de Reyes",
+   "detalle": "Antes, a las 18:00, los Reyes llegan a la basílica del Prado.",
+   "sustituye": "CABALGATA",
+   "fuente": "https://www.covertalavera.com/navidad-talavera-2026-programacion/"
+  }
+ ],
+ "visitas": [
+  {
+   "titulo": "Belén Municipal",
+   "detalle": "Puerta Noble del Ayuntamiento",
+   "dias": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "hasta": "2027-01-04",
+   "sin_festivos": true,
+   "fuente": "https://www.covertalavera.com/navidad-talavera-2026-programacion/",
+   "cuando": "De lunes a sábado, de 11:00 a 14:00 y de 17:30 a 20:30. Hasta el 4 de enero"
+  },
+  {
+   "titulo": "Muralla de El Charcón",
+   "detalle": "",
+   "dias": [
+    5,
+    6
+   ],
+   "fuente": "https://talavera.es/noticias/la-muralla-de-el-charcon-abrira-sus-puertas-al-publico-todos-los-fines-de-semana-para-acercar-el-patrimonio-historico-de-talavera-a-vecinos-y-visitantes/",
+   "cuando": "Sábados y domingos, de 10:00 a 13:00 y de 16:00 a 18:00"
+  },
+  {
+   "titulo": "Mercadillo",
+   "detalle": "Recinto ferial",
+   "dias": [
+    2
+   ],
+   "sin_festivos": true,
+   "fuente": "https://mercadillos.org/mercadillo-talavera-de-la-reina",
+   "cuando": "Miércoles, de 9:00 a 14:00"
+  }
+ ],
+ "festivos": [
+  {
+   "fecha": "2027-01-01",
+   "nombre": "Año Nuevo"
+  },
+  {
+   "fecha": "2027-01-06",
+   "nombre": "Reyes"
+  },
+  {
+   "fecha": "2027-03-25",
+   "nombre": "Jueves Santo"
+  },
+  {
+   "fecha": "2027-03-26",
+   "nombre": "Viernes Santo"
+  },
+  {
+   "fecha": "2027-05-01",
+   "nombre": "Día del Trabajo"
+  },
+  {
+   "fecha": "2027-05-15",
+   "nombre": "San Isidro",
+   "local": true
+  },
+  {
+   "fecha": "2027-05-27",
+   "nombre": "Corpus Christi"
+  },
+  {
+   "fecha": "2027-05-31",
+   "nombre": "Día de Castilla-La Mancha"
+  },
+  {
+   "fecha": "2027-09-08",
+   "nombre": "Virgen del Prado",
+   "local": true
+  },
+  {
+   "fecha": "2027-10-12",
+   "nombre": "Fiesta Nacional"
+  },
+  {
+   "fecha": "2027-11-01",
+   "nombre": "Todos los Santos"
+  },
+  {
+   "fecha": "2027-12-06",
+   "nombre": "Día de la Constitución"
+  },
+  {
+   "fecha": "2027-12-08",
+   "nombre": "Inmaculada"
+  },
+  {
+   "fecha": "2027-12-25",
+   "nombre": "Navidad"
+  }
+ ],
+ "telefonos": [
+  {
+   "nombre": "Emergencias",
+   "numero": "112"
+  },
+  {
+   "nombre": "Policía Local",
+   "numero": "092"
+  },
+  {
+   "nombre": "Policía Nacional",
+   "numero": "091"
+  },
+  {
+   "nombre": "Guardia Civil",
+   "numero": "925720060"
+  },
+  {
+   "nombre": "Hospital",
+   "numero": "925803600"
+  },
+  {
+   "nombre": "Ayuntamiento",
+   "numero": "925720100"
+  },
+  {
+   "nombre": "Radio Taxi",
+   "numero": "925721472"
+  },
+  {
+   "nombre": "Autobuses",
+   "numero": "925800400"
+  }
+ ]
+}

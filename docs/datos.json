@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-31T11:22:21+01:00",
+ "generado": "2026-12-31T11:24:38+01:00",
  "fecha": "2026-12-31",
  "noticias_ayto": [
   {
@@ -75,17 +75,6 @@
  ],
  "farmacias": [
   {
-   "nombre": "ENRIQUE MARTIN AMAGO (FARMACIA CAPITAN)",
-   "direccion": "C/ PRADO, 9",
-   "telefono": "925801442",
-   "telefono2": "",
-   "turno": "noche",
-   "hora_inicio": "21:00",
-   "hora_fin": "09:00",
-   "abierta": false,
-   "localizada": false
-  },
-  {
    "nombre": "JUAN CARLOS MAYO HIERRO",
    "direccion": "C/TRINIDAD, 20",
    "telefono": "925805553",
@@ -105,6 +94,17 @@
    "hora_inicio": "09:00",
    "hora_fin": "21:00",
    "abierta": true,
+   "localizada": false
+  },
+  {
+   "nombre": "ENRIQUE MARTIN AMAGO (FARMACIA CAPITAN)",
+   "direccion": "C/ PRADO, 9",
+   "telefono": "925801442",
+   "telefono2": "",
+   "turno": "noche",
+   "hora_inicio": "21:00",
+   "hora_fin": "09:00",
+   "abierta": false,
    "localizada": false
   }
  ],

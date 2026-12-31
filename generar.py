@@ -740,8 +740,11 @@ def tarjeta_agenda(datos):
         res = (e["resumen"] or "").strip().strip('"').strip("«»").strip()
         if res and (len(res) < 24 or _clave(res) <= _clave(e["titulo"])):
             res = ""
-        if len(res) > 110:
-            res = recortar(res, 110)
+        if res:
+            # solo la primera frase: el resto suele ser el horario del cartel
+            res = res.split(". ")[0].strip().rstrip(".")
+            if len(res) > 90:
+                res = ""
         resumen = f'<div class="meta">{escape(res)}</div>' if res else ""
         lugar = f' · {escape(e["lugar"])}' if e["lugar"] else ""
         prefijo = f'{dia} · ' if dia else ""
@@ -858,6 +861,11 @@ def render(datos):
     return html
 
 
+def _sin_hora(html):
+    """La página sin las horas de generación, para comparar dos versiones."""
+    return re.sub(r"(Actualizado a las |Open-Meteo · )\d{2}:\d{2}", r"\1", html)
+
+
 def _comparable(datos):
     """Los datos sin la hora de generación: si nada cambia, la página no se toca."""
     copia = dict(datos)
@@ -876,14 +884,22 @@ def main():
         except ValueError:
             previo = None
 
-    if previo is not None and _comparable(previo) == _comparable(datos):
+    html = render(datos)
+    previo_html = ""
+    if (SALIDA / "index.html").exists():
+        previo_html = (SALIDA / "index.html").read_text(encoding="utf-8")
+
+    sin_cambios = (previo is not None
+                   and _comparable(previo) == _comparable(datos)
+                   and _sin_hora(previo_html) == _sin_hora(html))
+    if sin_cambios:
         print(json.dumps({"resultado": "sin cambios", "fecha": datos["fecha"],
                           "generado": datos["generado"]}, ensure_ascii=False))
         return 0
 
     (SALIDA / "datos.json").write_text(json.dumps(datos, ensure_ascii=False, indent=1),
                                        encoding="utf-8")
-    (SALIDA / "index.html").write_text(render(datos), encoding="utf-8")
+    (SALIDA / "index.html").write_text(html, encoding="utf-8")
 
     resumen = {
         "resultado": "actualizado",

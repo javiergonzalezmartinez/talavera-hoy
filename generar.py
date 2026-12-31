@@ -858,14 +858,35 @@ def render(datos):
     return html
 
 
+def _comparable(datos):
+    """Los datos sin la hora de generación: si nada cambia, la página no se toca."""
+    copia = dict(datos)
+    copia.pop("generado", None)
+    return copia
+
+
 def main():
     datos = recolectar()
     SALIDA.mkdir(parents=True, exist_ok=True)
+
+    previo = None
+    if (SALIDA / "datos.json").exists():
+        try:
+            previo = json.loads((SALIDA / "datos.json").read_text(encoding="utf-8"))
+        except ValueError:
+            previo = None
+
+    if previo is not None and _comparable(previo) == _comparable(datos):
+        print(json.dumps({"resultado": "sin cambios", "fecha": datos["fecha"],
+                          "generado": datos["generado"]}, ensure_ascii=False))
+        return 0
+
     (SALIDA / "datos.json").write_text(json.dumps(datos, ensure_ascii=False, indent=1),
                                        encoding="utf-8")
     (SALIDA / "index.html").write_text(render(datos), encoding="utf-8")
 
     resumen = {
+        "resultado": "actualizado",
         "fecha": datos["fecha"],
         "generado": datos["generado"],
         "avisos": len(datos.get("avisos") or []),

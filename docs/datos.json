@@ -1,6 +1,6 @@
 {
- "generado": "2027-01-01T07:23:29+01:00",
- "fecha": "2027-01-01",
+ "generado": "2027-01-02T07:39:25+01:00",
+ "fecha": "2027-01-02",
  "noticias_ayto": [
   {
    "titulo": "Iván Alvarado y Ella Martín, vencedores de una San Silvestre Talaverana histórica con récord de participación",
@@ -42,6 +42,18 @@
  "avisos": [],
  "prensa": [
   {
+   "titulo": "Tres ofertas para renovar el césped del campo Jesús Fraile",
+   "url": "https://www.latribunadetalavera.es/noticia/z170d4e47-a307-4008-a41c28c57211abb0/202612/tres-ofertas-para-renovar-el-cesped-del-campo-jesus-fraile"
+  },
+  {
+   "titulo": "La obra de Silvia Kowalsky llega al Estudio de Gabriel Sosa",
+   "url": "https://www.latribunadetalavera.es/noticia/z5edad008-217f-4a56-9631ae7d7e51ab10/202612/la-obra-de-silvia-kowalsky-llega-al-estudio-de-gabriel-sosa"
+  },
+  {
+   "titulo": "El videojuego gratuito que te permite conducir por Talavera",
+   "url": "https://www.latribunadetalavera.es/noticia/z46e1f1b6-7114-46d6-a6fb4867377b20fd/202612/el-videojuego-gratuito-que-te-permite-conducir-por-talavera"
+  },
+  {
    "titulo": "El Tajo cierra el año con un descenso de caudal sobre 2025",
    "url": "https://www.latribunadetalavera.es/noticia/z6581dce5-72b2-424b-a239e546c91a6f5e/202612/el-tajo-cierra-el-ano-con-un-descenso-de-caudal-sobre-2025"
   },
@@ -52,18 +64,6 @@
   {
    "titulo": "La muralla del Charcón abrirá al público los fines de semana",
    "url": "https://www.latribunadetalavera.es/noticia/z400b3a5f-c317-4e59-9f63dbf349c1bb79/202612/la-muralla-del-charcon-abrira-al-publico-los-fines-de-semana"
-  },
-  {
-   "titulo": "Los primeros pedidos de Reyes llegan al Hospital de Talavera",
-   "url": "https://www.latribunadetalavera.es/noticia/z509b64c0-b723-4d5a-8203862a797e4a3f/202612/los-primeros-pedidos-de-reyes-llegan-al-hospital-de-talavera"
-  },
-  {
-   "titulo": "El actor Carlos Robles fallece en accidente laboral",
-   "url": "https://www.latribunadetalavera.es/noticia/z5c3ef599-5be6-4c1d-b85855d50fdfcb98/202612/el-actor-carlos-robles-fallece-en-accidente-laboral"
-  },
-  {
-   "titulo": "La Virgen del Prado vuelve a recibir a la ciudad en el camarín",
-   "url": "https://www.latribunadetalavera.es/noticia/zd0339fed-d478-4e6b-88b30cac63fe6d31/202612/la-virgen-del-prado-vuelve-a-recibir-a-la-ciudad-en-el-camarin"
   }
  ],
  "farmacias": [
@@ -72,23 +72,23 @@
    "direccion": "C/ PRADO, 9",
    "telefono": "925801442",
    "telefono2": "",
-   "turno": "noche",
-   "hora_inicio": "21:00",
-   "hora_fin": "09:00",
-   "inicio": "2026-12-31T21:00:00+01:00",
-   "fin": "2027-01-01T09:00:00+01:00",
-   "localizada": false
-  },
-  {
-   "nombre": "JUAN CARLOS MAYO HIERRO",
-   "direccion": "C/TRINIDAD, 20",
-   "telefono": "925805553",
-   "telefono2": "",
    "turno": "día",
    "hora_inicio": "09:00",
    "hora_fin": "21:00",
-   "inicio": "2027-01-01T09:00:00+01:00",
-   "fin": "2027-01-01T21:00:00+01:00",
+   "inicio": "2027-01-02T09:00:00+01:00",
+   "fin": "2027-01-02T21:00:00+01:00",
+   "localizada": false
+  },
+  {
+   "nombre": "ENRIQUE MARTIN AMAGO (FARMACIA CAPITAN)",
+   "direccion": "C/ PRADO, 9",
+   "telefono": "925801442",
+   "telefono2": "",
+   "turno": "día",
+   "hora_inicio": "09:00",
+   "hora_fin": "09:00",
+   "inicio": "2027-01-02T09:00:00+01:00",
+   "fin": "2027-01-03T09:00:00+01:00",
    "localizada": false
   },
   {
@@ -104,23 +104,23 @@
    "localizada": false
   },
   {
-   "nombre": "MARÍA VAZQUEZ ORTÍZ",
-   "direccion": "AVDA. PABLO PICASSO, 19",
-   "telefono": "925806409",
+   "nombre": "Mª JOSE RECIO ARANDA",
+   "direccion": "AV. CONSTITUCIÓN, ESQUINA AV. JUAN PABLO I",
+   "telefono": "925803643",
    "telefono2": "",
    "turno": "día",
    "hora_inicio": "09:00",
    "hora_fin": "21:00",
-   "inicio": "2027-01-01T09:00:00+01:00",
-   "fin": "2027-01-01T21:00:00+01:00",
+   "inicio": "2027-01-02T09:00:00+01:00",
+   "fin": "2027-01-02T21:00:00+01:00",
    "localizada": false
   }
  ],
  "gasolina": {
-  "actualizado": "01/01/2027 07:00",
+  "actualizado": "02/01/2027 07:00",
   "total": 31,
   "medias": {
-   "g95": 1.479,
+   "g95": 1.484,
    "gasoleo": 1.65
   },
   "g95": [
@@ -134,17 +134,6 @@
     "ga": 1.563,
     "hora": "28/12/2026 12:53",
     "km": 1.5
-   },
-   {
-    "rotulo": "GAMBA OIL",
-    "direccion": "CALLE ROSA DE LUXEMBURGO, 18",
-    "localidad": "TALAVERA DE LA REINA",
-    "lat": 39.958,
-    "lon": -4.849333,
-    "g95": 1.359,
-    "ga": 1.559,
-    "hora": "30/12/2026 09:31",
-    "km": 1.7
    },
    {
     "rotulo": "ITV LA FLORESTA",
@@ -169,21 +158,33 @@
     "km": 9.1
    },
    {
-    "rotulo": "AZUL-OIL",
-    "direccion": "AVENIDA PORTUGAL, 63",
+    "rotulo": "GAMBA OIL",
+    "direccion": "CALLE ROSA DE LUXEMBURGO, 18",
     "localidad": "TALAVERA DE LA REINA",
-    "lat": 39.957889,
-    "lon": -4.84475,
-    "g95": 1.369,
+    "lat": 39.958,
+    "lon": -4.849333,
+    "g95": 1.409,
+    "ga": 1.559,
+    "hora": "01/01/2027 20:14",
+    "km": 1.7
+   },
+   {
+    "rotulo": "BALLENOIL",
+    "direccion": "CARRETERA A CERVERA DE LOS MONTES KM. 1",
+    "localidad": "TALAVERA DE LA REINA",
+    "lat": 39.972111,
+    "lon": -4.829222,
+    "g95": 1.419,
     "ga": 1.569,
-    "hora": "31/12/2026 11:39",
-    "km": 1.3
+    "hora": "01/01/2027 10:44",
+    "km": 1.0
    }
   ],
   "empates": {
    "g95": {
-    "1.359": 4,
-    "1.369": 1
+    "1.419": 10,
+    "1.359": 3,
+    "1.409": 1
    },
    "gasoleo": {
     "1.569": 12,
@@ -198,9 +199,9 @@
     "localidad": "TALAVERA DE LA REINA",
     "lat": 39.958,
     "lon": -4.849333,
-    "g95": 1.359,
+    "g95": 1.409,
     "ga": 1.559,
-    "hora": "30/12/2026 09:31",
+    "hora": "01/01/2027 20:14",
     "km": 1.7
    },
    {
@@ -222,7 +223,7 @@
     "lon": -4.829222,
     "g95": 1.419,
     "ga": 1.569,
-    "hora": "01/01/2027 01:44",
+    "hora": "01/01/2027 10:44",
     "km": 1.0
    },
    {
@@ -233,7 +234,7 @@
     "lon": -4.844,
     "g95": 1.419,
     "ga": 1.569,
-    "hora": "01/01/2027 01:44",
+    "hora": "01/01/2027 10:44",
     "km": 1.1
    },
    {
@@ -242,9 +243,9 @@
     "localidad": "TALAVERA DE LA REINA",
     "lat": 39.957889,
     "lon": -4.84475,
-    "g95": 1.369,
+    "g95": 1.419,
     "ga": 1.569,
-    "hora": "31/12/2026 11:39",
+    "hora": "01/01/2027 12:06",
     "km": 1.3
    }
   ]
@@ -254,61 +255,61 @@
   "fuente": "AEMET",
   "dias": [
    {
-    "fecha": "2027-01-01",
-    "cielo": "Poco nuboso",
-    "icono": "claros",
-    "max": 12,
-    "min": -1,
-    "lluvia": 0,
-    "racha": 35,
-    "uv": 1
-   },
-   {
     "fecha": "2027-01-02",
-    "cielo": "Cubierto con lluvia",
+    "cielo": "Cubierto con lluvia escasa",
     "icono": "lluvia",
-    "max": 14,
-    "min": 7,
+    "max": 16,
+    "min": 6,
     "lluvia": 100,
-    "racha": 55,
+    "racha": 50,
     "uv": 1
    },
    {
     "fecha": "2027-01-03",
-    "cielo": "Muy nuboso con lluvia escasa",
+    "cielo": "Intervalos nubosos con lluvia escasa",
     "icono": "lluvia",
-    "max": 12,
-    "min": 4,
-    "lluvia": 60,
-    "racha": 40,
+    "max": 15,
+    "min": 5,
+    "lluvia": 90,
+    "racha": null,
     "uv": 1
    },
    {
     "fecha": "2027-01-04",
-    "cielo": "Nuboso",
-    "icono": "claros",
-    "max": 17,
-    "min": 6,
-    "lluvia": 35,
-    "racha": null,
+    "cielo": "Nuboso con lluvia escasa",
+    "icono": "lluvia",
+    "max": 18,
+    "min": 8,
+    "lluvia": 55,
+    "racha": 60,
     "uv": 1
    },
    {
     "fecha": "2027-01-05",
     "cielo": "Poco nuboso",
     "icono": "claros",
-    "max": 16,
-    "min": 2,
+    "max": 18,
+    "min": 5,
+    "lluvia": 0,
+    "racha": null,
+    "uv": 1
+   },
+   {
+    "fecha": "2027-01-06",
+    "cielo": "Nuboso",
+    "icono": "claros",
+    "max": 15,
+    "min": 4,
     "lluvia": 0,
     "racha": null,
     "uv": null
    },
    {
-    "fecha": "2027-01-06",
+    "fecha": "2027-01-07",
     "cielo": "Muy nuboso",
     "icono": "nube",
     "max": 13,
-    "min": 2,
+    "min": 3,
     "lluvia": 0,
     "racha": null,
     "uv": null
@@ -316,159 +317,15 @@
   ],
   "horas": [
    {
-    "hora": "2026-12-31T20:00",
-    "temp": 7,
-    "cielo": "Despejado",
-    "icono": "luna"
-   },
-   {
-    "hora": "2026-12-31T21:00",
-    "temp": 5,
-    "cielo": "Despejado",
-    "icono": "luna"
-   },
-   {
-    "hora": "2026-12-31T22:00",
-    "temp": 4,
-    "cielo": "Poco nuboso",
-    "icono": "luna"
-   },
-   {
-    "hora": "2026-12-31T23:00",
-    "temp": 4,
-    "cielo": "Despejado",
-    "icono": "luna"
-   },
-   {
-    "hora": "2027-01-01T00:00",
-    "temp": 3,
-    "cielo": "Despejado",
-    "icono": "luna"
-   },
-   {
-    "hora": "2027-01-01T01:00",
-    "temp": 3,
-    "cielo": "Poco nuboso",
-    "icono": "luna"
-   },
-   {
-    "hora": "2027-01-01T02:00",
-    "temp": 2,
-    "cielo": "Poco nuboso",
-    "icono": "luna"
-   },
-   {
-    "hora": "2027-01-01T03:00",
-    "temp": 2,
-    "cielo": "Nubes altas",
-    "icono": "nube"
-   },
-   {
-    "hora": "2027-01-01T04:00",
-    "temp": 2,
-    "cielo": "Poco nuboso",
-    "icono": "luna"
-   },
-   {
-    "hora": "2027-01-01T05:00",
-    "temp": 2,
-    "cielo": "Despejado",
-    "icono": "luna"
-   },
-   {
-    "hora": "2027-01-01T06:00",
-    "temp": 1,
-    "cielo": "Poco nuboso",
-    "icono": "luna"
-   },
-   {
-    "hora": "2027-01-01T07:00",
-    "temp": 1,
-    "cielo": "Despejado",
-    "icono": "luna"
-   },
-   {
-    "hora": "2027-01-01T08:00",
-    "temp": 0,
-    "cielo": "Despejado",
-    "icono": "luna"
-   },
-   {
-    "hora": "2027-01-01T09:00",
-    "temp": 1,
-    "cielo": "Despejado",
-    "icono": "sol"
-   },
-   {
-    "hora": "2027-01-01T10:00",
-    "temp": 2,
-    "cielo": "Despejado",
-    "icono": "sol"
-   },
-   {
-    "hora": "2027-01-01T11:00",
-    "temp": 4,
-    "cielo": "Poco nuboso",
-    "icono": "claros"
-   },
-   {
-    "hora": "2027-01-01T12:00",
-    "temp": 6,
-    "cielo": "Despejado",
-    "icono": "sol"
-   },
-   {
-    "hora": "2027-01-01T13:00",
-    "temp": 9,
-    "cielo": "Despejado",
-    "icono": "sol"
-   },
-   {
-    "hora": "2027-01-01T14:00",
-    "temp": 10,
-    "cielo": "Poco nuboso",
-    "icono": "claros"
-   },
-   {
-    "hora": "2027-01-01T15:00",
-    "temp": 10,
-    "cielo": "Despejado",
-    "icono": "sol"
-   },
-   {
-    "hora": "2027-01-01T16:00",
-    "temp": 11,
-    "cielo": "Despejado",
-    "icono": "sol"
-   },
-   {
-    "hora": "2027-01-01T17:00",
-    "temp": 10,
-    "cielo": "Poco nuboso",
-    "icono": "claros"
-   },
-   {
-    "hora": "2027-01-01T18:00",
-    "temp": 9,
-    "cielo": "Nuboso",
-    "icono": "claros"
-   },
-   {
-    "hora": "2027-01-01T19:00",
-    "temp": 9,
-    "cielo": "Cubierto",
-    "icono": "nube"
-   },
-   {
     "hora": "2027-01-01T20:00",
     "temp": 8,
-    "cielo": "Nuboso",
+    "cielo": "Nubes altas",
     "icono": "nube"
    },
    {
     "hora": "2027-01-01T21:00",
     "temp": 8,
-    "cielo": "Muy nuboso",
+    "cielo": "Cubierto",
     "icono": "nube"
    },
    {
@@ -491,27 +348,27 @@
    },
    {
     "hora": "2027-01-02T01:00",
-    "temp": 9,
+    "temp": 8,
     "cielo": "Cubierto",
     "icono": "nube"
    },
    {
     "hora": "2027-01-02T02:00",
-    "temp": 9,
+    "temp": 8,
     "cielo": "Cubierto",
     "icono": "nube"
    },
    {
     "hora": "2027-01-02T03:00",
-    "temp": 9,
+    "temp": 8,
     "cielo": "Cubierto",
     "icono": "nube"
    },
    {
     "hora": "2027-01-02T04:00",
     "temp": 9,
-    "cielo": "Cubierto",
-    "icono": "nube"
+    "cielo": "Cubierto con lluvia escasa",
+    "icono": "lluvia"
    },
    {
     "hora": "2027-01-02T05:00",
@@ -527,31 +384,31 @@
    },
    {
     "hora": "2027-01-02T07:00",
-    "temp": 10,
+    "temp": 9,
     "cielo": "Cubierto",
     "icono": "nube"
    },
    {
     "hora": "2027-01-02T08:00",
-    "temp": 10,
+    "temp": 9,
     "cielo": "Cubierto",
     "icono": "nube"
    },
    {
     "hora": "2027-01-02T09:00",
-    "temp": 10,
+    "temp": 9,
     "cielo": "Cubierto",
     "icono": "nube"
    },
    {
     "hora": "2027-01-02T10:00",
-    "temp": 10,
+    "temp": 9,
     "cielo": "Cubierto",
     "icono": "nube"
    },
    {
     "hora": "2027-01-02T11:00",
-    "temp": 11,
+    "temp": 10,
     "cielo": "Cubierto",
     "icono": "nube"
    },
@@ -575,9 +432,9 @@
    },
    {
     "hora": "2027-01-02T15:00",
-    "temp": 14,
-    "cielo": "Cubierto",
-    "icono": "nube"
+    "temp": 13,
+    "cielo": "Cubierto con lluvia escasa",
+    "icono": "lluvia"
    },
    {
     "hora": "2027-01-02T16:00",
@@ -587,38 +444,162 @@
    },
    {
     "hora": "2027-01-02T17:00",
-    "temp": 14,
+    "temp": 13,
     "cielo": "Cubierto con lluvia escasa",
     "icono": "lluvia"
    },
    {
     "hora": "2027-01-02T18:00",
     "temp": 13,
+    "cielo": "Cubierto",
+    "icono": "nube"
+   },
+   {
+    "hora": "2027-01-02T19:00",
+    "temp": 13,
+    "cielo": "Cubierto",
+    "icono": "nube"
+   },
+   {
+    "hora": "2027-01-02T20:00",
+    "temp": 12,
+    "cielo": "Cubierto",
+    "icono": "nube"
+   },
+   {
+    "hora": "2027-01-02T21:00",
+    "temp": 12,
+    "cielo": "Cubierto",
+    "icono": "nube"
+   },
+   {
+    "hora": "2027-01-02T22:00",
+    "temp": 11,
+    "cielo": "Cubierto",
+    "icono": "nube"
+   },
+   {
+    "hora": "2027-01-02T23:00",
+    "temp": 10,
+    "cielo": "Nuboso",
+    "icono": "nube"
+   },
+   {
+    "hora": "2027-01-03T00:00",
+    "temp": 9,
+    "cielo": "Nubes altas",
+    "icono": "nube"
+   },
+   {
+    "hora": "2027-01-03T01:00",
+    "temp": 9,
+    "cielo": "Nuboso",
+    "icono": "nube"
+   },
+   {
+    "hora": "2027-01-03T02:00",
+    "temp": 8,
+    "cielo": "Cubierto",
+    "icono": "nube"
+   },
+   {
+    "hora": "2027-01-03T03:00",
+    "temp": 7,
+    "cielo": "Nubes altas",
+    "icono": "nube"
+   },
+   {
+    "hora": "2027-01-03T04:00",
+    "temp": 6,
+    "cielo": "Nubes altas",
+    "icono": "nube"
+   },
+   {
+    "hora": "2027-01-03T05:00",
+    "temp": 6,
+    "cielo": "Nubes altas",
+    "icono": "nube"
+   },
+   {
+    "hora": "2027-01-03T06:00",
+    "temp": 5,
+    "cielo": "Nubes altas",
+    "icono": "nube"
+   },
+   {
+    "hora": "2027-01-03T07:00",
+    "temp": 6,
+    "cielo": "Poco nuboso",
+    "icono": "luna"
+   },
+   {
+    "hora": "2027-01-03T08:00",
+    "temp": 6,
+    "cielo": "Niebla ",
+    "icono": "niebla"
+   },
+   {
+    "hora": "2027-01-03T09:00",
+    "temp": 6,
+    "cielo": "Niebla ",
+    "icono": "niebla"
+   },
+   {
+    "hora": "2027-01-03T10:00",
+    "temp": 6,
+    "cielo": "Niebla ",
+    "icono": "niebla"
+   },
+   {
+    "hora": "2027-01-03T11:00",
+    "temp": 7,
+    "cielo": "Despejado",
+    "icono": "sol"
+   },
+   {
+    "hora": "2027-01-03T12:00",
+    "temp": 8,
+    "cielo": "Poco nuboso",
+    "icono": "claros"
+   },
+   {
+    "hora": "2027-01-03T13:00",
+    "temp": 9,
+    "cielo": "Poco nuboso",
+    "icono": "claros"
+   },
+   {
+    "hora": "2027-01-03T14:00",
+    "temp": 10,
+    "cielo": "Muy nuboso",
+    "icono": "nube"
+   },
+   {
+    "hora": "2027-01-03T15:00",
+    "temp": 11,
+    "cielo": "Cubierto",
+    "icono": "nube"
+   },
+   {
+    "hora": "2027-01-03T16:00",
+    "temp": 11,
+    "cielo": "Cubierto con lluvia escasa",
+    "icono": "lluvia"
+   },
+   {
+    "hora": "2027-01-03T17:00",
+    "temp": 10,
+    "cielo": "Cubierto con lluvia escasa",
+    "icono": "lluvia"
+   },
+   {
+    "hora": "2027-01-03T18:00",
+    "temp": 11,
     "cielo": "Cubierto con lluvia escasa",
     "icono": "lluvia"
    }
   ],
   "lluvias": [
-   {
-    "ini": "2026-12-31T19:00",
-    "fin": "2027-01-01T01:00",
-    "p": 0
-   },
-   {
-    "ini": "2027-01-01T01:00",
-    "fin": "2027-01-01T07:00",
-    "p": 0
-   },
-   {
-    "ini": "2027-01-01T07:00",
-    "fin": "2027-01-01T13:00",
-    "p": 0
-   },
-   {
-    "ini": "2027-01-01T13:00",
-    "fin": "2027-01-01T19:00",
-    "p": 0
-   },
    {
     "ini": "2027-01-01T19:00",
     "fin": "2027-01-02T01:00",
@@ -627,63 +608,47 @@
    {
     "ini": "2027-01-02T01:00",
     "fin": "2027-01-02T07:00",
-    "p": 30
+    "p": 55
    },
    {
     "ini": "2027-01-02T07:00",
     "fin": "2027-01-02T13:00",
-    "p": 35
+    "p": 25
    },
    {
     "ini": "2027-01-02T13:00",
     "fin": "2027-01-02T19:00",
-    "p": 90
+    "p": 100
+   },
+   {
+    "ini": "2027-01-02T19:00",
+    "fin": "2027-01-03T01:00",
+    "p": 30
+   },
+   {
+    "ini": "2027-01-03T01:00",
+    "fin": "2027-01-03T07:00",
+    "p": 0
+   },
+   {
+    "ini": "2027-01-03T07:00",
+    "fin": "2027-01-03T13:00",
+    "p": 0
+   },
+   {
+    "ini": "2027-01-03T13:00",
+    "fin": "2027-01-03T19:00",
+    "p": 50
    }
   ],
   "sol": {
    "sale": "08:40",
-   "pone": "18:04"
+   "pone": "18:05"
   }
  },
  "alertas": [],
  "trenes": {
   "a_madrid": [
-   {
-    "sale": "2027-01-01T08:44:00+01:00",
-    "destinos": [
-     {
-      "estacion": "Atocha",
-      "llega": "2027-01-01T10:17:00+01:00"
-     }
-    ]
-   },
-   {
-    "sale": "2027-01-01T11:45:00+01:00",
-    "destinos": [
-     {
-      "estacion": "Chamartín",
-      "llega": "2027-01-01T13:30:00+01:00"
-     }
-    ]
-   },
-   {
-    "sale": "2027-01-01T18:33:00+01:00",
-    "destinos": [
-     {
-      "estacion": "Atocha",
-      "llega": "2027-01-01T20:16:00+01:00"
-     }
-    ]
-   },
-   {
-    "sale": "2027-01-01T20:55:00+01:00",
-    "destinos": [
-     {
-      "estacion": "Chamartín",
-      "llega": "2027-01-01T22:33:00+01:00"
-     }
-    ]
-   },
    {
     "sale": "2027-01-02T06:23:00+01:00",
     "destinos": [
@@ -728,45 +693,54 @@
       "llega": "2027-01-02T22:42:00+01:00"
      }
     ]
+   },
+   {
+    "sale": "2027-01-03T08:44:00+01:00",
+    "destinos": [
+     {
+      "estacion": "Atocha",
+      "llega": "2027-01-03T10:17:00+01:00"
+     }
+    ]
+   },
+   {
+    "sale": "2027-01-03T11:45:00+01:00",
+    "destinos": [
+     {
+      "estacion": "Chamartín",
+      "llega": "2027-01-03T13:30:00+01:00"
+     }
+    ]
+   },
+   {
+    "sale": "2027-01-03T15:53:00+01:00",
+    "destinos": [
+     {
+      "estacion": "Atocha",
+      "llega": "2027-01-03T17:33:00+01:00"
+     }
+    ]
+   },
+   {
+    "sale": "2027-01-03T18:33:00+01:00",
+    "destinos": [
+     {
+      "estacion": "Atocha",
+      "llega": "2027-01-03T20:16:00+01:00"
+     }
+    ]
+   },
+   {
+    "sale": "2027-01-03T20:55:00+01:00",
+    "destinos": [
+     {
+      "estacion": "Chamartín",
+      "llega": "2027-01-03T22:33:00+01:00"
+     }
+    ]
    }
   ],
   "desde_madrid": [
-   {
-    "sale": "2027-01-01T10:55:00+01:00",
-    "destinos": [
-     {
-      "estacion": "Atocha",
-      "llega": "2027-01-01T12:39:00+01:00"
-     }
-    ]
-   },
-   {
-    "sale": "2027-01-01T16:17:00+01:00",
-    "destinos": [
-     {
-      "estacion": "Chamartín",
-      "llega": "2027-01-01T18:04:00+01:00"
-     }
-    ]
-   },
-   {
-    "sale": "2027-01-01T18:20:00+01:00",
-    "destinos": [
-     {
-      "estacion": "Chamartín",
-      "llega": "2027-01-01T20:08:00+01:00"
-     }
-    ]
-   },
-   {
-    "sale": "2027-01-01T21:30:00+01:00",
-    "destinos": [
-     {
-      "estacion": "Atocha",
-      "llega": "2027-01-01T22:57:00+01:00"
-     }
-    ]
-   },
    {
     "sale": "2027-01-02T09:10:00+01:00",
     "destinos": [
@@ -802,48 +776,63 @@
       "llega": "2027-01-02T22:57:00+01:00"
      }
     ]
+   },
+   {
+    "sale": "2027-01-03T10:55:00+01:00",
+    "destinos": [
+     {
+      "estacion": "Atocha",
+      "llega": "2027-01-03T12:39:00+01:00"
+     }
+    ]
+   },
+   {
+    "sale": "2027-01-03T14:50:00+01:00",
+    "destinos": [
+     {
+      "estacion": "Atocha",
+      "llega": "2027-01-03T16:13:00+01:00"
+     }
+    ]
+   },
+   {
+    "sale": "2027-01-03T16:17:00+01:00",
+    "destinos": [
+     {
+      "estacion": "Chamartín",
+      "llega": "2027-01-03T18:04:00+01:00"
+     }
+    ]
+   },
+   {
+    "sale": "2027-01-03T18:20:00+01:00",
+    "destinos": [
+     {
+      "estacion": "Chamartín",
+      "llega": "2027-01-03T20:08:00+01:00"
+     }
+    ]
+   },
+   {
+    "sale": "2027-01-03T19:41:00+01:00",
+    "destinos": [
+     {
+      "estacion": "Atocha",
+      "llega": "2027-01-03T21:14:00+01:00"
+     }
+    ]
+   },
+   {
+    "sale": "2027-01-03T21:30:00+01:00",
+    "destinos": [
+     {
+      "estacion": "Atocha",
+      "llega": "2027-01-03T22:57:00+01:00"
+     }
+    ]
    }
   ],
   "a_extremadura": [
-   {
-    "sale": "2027-01-01T12:40:00+01:00",
-    "destinos": [
-     {
-      "estacion": "Fuente del Arco",
-      "llega": "2027-01-01T17:35:00+01:00"
-     },
-     {
-      "estacion": "Sevilla",
-      "llega": "2027-01-01T18:50:00+01:00"
-     }
-    ]
-   },
-   {
-    "sale": "2027-01-01T18:06:00+01:00",
-    "destinos": [
-     {
-      "estacion": "Cáceres",
-      "llega": "2027-01-01T19:58:00+01:00"
-     },
-     {
-      "estacion": "Badajoz",
-      "llega": "2027-01-01T21:15:00+01:00"
-     }
-    ]
-   },
-   {
-    "sale": "2027-01-01T20:10:00+01:00",
-    "destinos": [
-     {
-      "estacion": "Cáceres",
-      "llega": "2027-01-01T22:21:00+01:00"
-     },
-     {
-      "estacion": "Badajoz",
-      "llega": "2027-01-01T23:12:00+01:00"
-     }
-    ]
-   },
    {
     "sale": "2027-01-02T10:57:00+01:00",
     "destinos": [
@@ -882,105 +871,162 @@
       "llega": "2027-01-02T21:15:00+01:00"
      }
     ]
+   },
+   {
+    "sale": "2027-01-03T12:40:00+01:00",
+    "destinos": [
+     {
+      "estacion": "Fuente del Arco",
+      "llega": "2027-01-03T17:35:00+01:00"
+     },
+     {
+      "estacion": "Sevilla",
+      "llega": "2027-01-03T18:50:00+01:00"
+     }
+    ]
+   },
+   {
+    "sale": "2027-01-03T16:14:00+01:00",
+    "destinos": [
+     {
+      "estacion": "Mérida",
+      "llega": "2027-01-03T19:15:00+01:00"
+     }
+    ]
+   },
+   {
+    "sale": "2027-01-03T18:06:00+01:00",
+    "destinos": [
+     {
+      "estacion": "Cáceres",
+      "llega": "2027-01-03T19:58:00+01:00"
+     },
+     {
+      "estacion": "Badajoz",
+      "llega": "2027-01-03T21:15:00+01:00"
+     }
+    ]
+   },
+   {
+    "sale": "2027-01-03T20:10:00+01:00",
+    "destinos": [
+     {
+      "estacion": "Cáceres",
+      "llega": "2027-01-03T22:21:00+01:00"
+     },
+     {
+      "estacion": "Badajoz",
+      "llega": "2027-01-03T23:12:00+01:00"
+     }
+    ]
+   },
+   {
+    "sale": "2027-01-03T21:15:00+01:00",
+    "destinos": [
+     {
+      "estacion": "Cáceres",
+      "llega": "2027-01-03T23:55:00+01:00"
+     }
+    ]
    }
   ]
  },
  "luz": [
   {
-   "hora": "2027-01-01T00:00:00.000+01:00",
-   "c": 17.8
+   "hora": "2027-01-02T00:00:00.000+01:00",
+   "c": 10.2
   },
   {
-   "hora": "2027-01-01T01:00:00.000+01:00",
-   "c": 17.0
+   "hora": "2027-01-02T01:00:00.000+01:00",
+   "c": 10.4
   },
   {
-   "hora": "2027-01-01T02:00:00.000+01:00",
-   "c": 16.6
+   "hora": "2027-01-02T02:00:00.000+01:00",
+   "c": 10.8
   },
   {
-   "hora": "2027-01-01T03:00:00.000+01:00",
-   "c": 15.6
+   "hora": "2027-01-02T03:00:00.000+01:00",
+   "c": 11.1
   },
   {
-   "hora": "2027-01-01T04:00:00.000+01:00",
-   "c": 14.9
+   "hora": "2027-01-02T04:00:00.000+01:00",
+   "c": 11.2
   },
   {
-   "hora": "2027-01-01T05:00:00.000+01:00",
-   "c": 14.9
+   "hora": "2027-01-02T05:00:00.000+01:00",
+   "c": 11.2
   },
   {
-   "hora": "2027-01-01T06:00:00.000+01:00",
-   "c": 14.8
+   "hora": "2027-01-02T06:00:00.000+01:00",
+   "c": 10.9
   },
   {
-   "hora": "2027-01-01T07:00:00.000+01:00",
-   "c": 14.6
+   "hora": "2027-01-02T07:00:00.000+01:00",
+   "c": 10.7
   },
   {
-   "hora": "2027-01-01T08:00:00.000+01:00",
-   "c": 14.1
+   "hora": "2027-01-02T08:00:00.000+01:00",
+   "c": 10.7
   },
   {
-   "hora": "2027-01-01T09:00:00.000+01:00",
-   "c": 11.9
+   "hora": "2027-01-02T09:00:00.000+01:00",
+   "c": 10.7
   },
   {
-   "hora": "2027-01-01T10:00:00.000+01:00",
-   "c": 8.8
+   "hora": "2027-01-02T10:00:00.000+01:00",
+   "c": 10.6
   },
   {
-   "hora": "2027-01-01T11:00:00.000+01:00",
+   "hora": "2027-01-02T11:00:00.000+01:00",
+   "c": 9.5
+  },
+  {
+   "hora": "2027-01-02T12:00:00.000+01:00",
    "c": 9.2
   },
   {
-   "hora": "2027-01-01T12:00:00.000+01:00",
-   "c": 9.1
+   "hora": "2027-01-02T13:00:00.000+01:00",
+   "c": 9.2
   },
   {
-   "hora": "2027-01-01T13:00:00.000+01:00",
-   "c": 9.0
+   "hora": "2027-01-02T14:00:00.000+01:00",
+   "c": 9.5
   },
   {
-   "hora": "2027-01-01T14:00:00.000+01:00",
-   "c": 9.0
+   "hora": "2027-01-02T15:00:00.000+01:00",
+   "c": 10.4
   },
   {
-   "hora": "2027-01-01T15:00:00.000+01:00",
-   "c": 9.3
+   "hora": "2027-01-02T16:00:00.000+01:00",
+   "c": 12.1
   },
   {
-   "hora": "2027-01-01T16:00:00.000+01:00",
-   "c": 9.3
+   "hora": "2027-01-02T17:00:00.000+01:00",
+   "c": 13.9
   },
   {
-   "hora": "2027-01-01T17:00:00.000+01:00",
-   "c": 12.5
+   "hora": "2027-01-02T18:00:00.000+01:00",
+   "c": 17.4
   },
   {
-   "hora": "2027-01-01T18:00:00.000+01:00",
-   "c": 15.8
+   "hora": "2027-01-02T19:00:00.000+01:00",
+   "c": 17.2
   },
   {
-   "hora": "2027-01-01T19:00:00.000+01:00",
-   "c": 16.6
+   "hora": "2027-01-02T20:00:00.000+01:00",
+   "c": 16.7
   },
   {
-   "hora": "2027-01-01T20:00:00.000+01:00",
-   "c": 17.3
+   "hora": "2027-01-02T21:00:00.000+01:00",
+   "c": 16.7
   },
   {
-   "hora": "2027-01-01T21:00:00.000+01:00",
-   "c": 16.9
+   "hora": "2027-01-02T22:00:00.000+01:00",
+   "c": 16.3
   },
   {
-   "hora": "2027-01-01T22:00:00.000+01:00",
-   "c": 15.7
-  },
-  {
-   "hora": "2027-01-01T23:00:00.000+01:00",
-   "c": 14.5
+   "hora": "2027-01-02T23:00:00.000+01:00",
+   "c": 14.1
   }
  ],
  "fallos": {}
